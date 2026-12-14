@@ -759,7 +759,7 @@ const VALID = {
 };
 
 /* ───────────── State ───────────── */
-const KEY = 'decentro-signup-demo-v1';
+const KEY = 'decentro-signup-demo-v2';   // bumped: v1 state predates conf/prov/suggest and would crash this build
 const fresh = () => ({
   screen:'home', page:'home', env:'sandbox', session:false, preselect:[],
   user:null, products:[], keys:null, liveKeys:null,
@@ -773,7 +773,26 @@ let S = load() || fresh();
 const freshDeci = () => ({ open:false, mode:'', field:'', expl:'', msgs:[], typing:false, busy:false, stage:'', pend:null });
 const UI = { errors:{}, tt:null, menu:false, modal:null, demo:false, reveal:{}, deci:freshDeci(), signupErr:{}, loginErr:'', showPass:false, testOut:null };
 
-function load(){ try{ const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+function load(){
+  try{
+    const r = localStorage.getItem(KEY); if(!r) return null;
+    const o = JSON.parse(r); if(!o || typeof o !== 'object') return null;
+    // Merge over a fresh object: a saved state from any older build is missing keys
+    // this one reads, and a missing key must not be able to blank the page.
+    const f = fresh();
+    const s = Object.assign(f, o);
+    s.kyb = Object.assign(fresh().kyb, o.kyb || {});
+    s.checklist = Object.assign(fresh().checklist, o.checklist || {});
+    ['values','src','docs','conf','prov','suggest'].forEach(k => { if(!s.kyb[k] || typeof s.kyb[k] !== 'object') s.kyb[k] = {}; });
+    if(!Array.isArray(s.kyb.done)) s.kyb.done = [];
+    if(!Array.isArray(s.kyb.deciGaps)) s.kyb.deciGaps = [];
+    if(!Array.isArray(s.products)) s.products = [];
+    if(!Array.isArray(s.invites)) s.invites = [];
+    if(!s.tests || typeof s.tests !== 'object') s.tests = {};
+    if(!s.keys || !s.keys.id) s.session = false;
+    return s;
+  }catch(e){ return null; }
+}
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 
 /* ───────────── Helpers ───────────── */
@@ -1897,7 +1916,20 @@ function renderDemo(){
 
 /* ───────────── Render ───────────── */
 let typedTimer;
+/* Whatever goes wrong in a render, the demo recovers to a usable screen rather
+   than showing nothing — a blank page in front of a client is the worst outcome. */
 function render(keepScroll){
+  try{ renderInner(keepScroll); }
+  catch(err){
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    S = fresh();
+    Object.assign(UI, { errors:{}, tt:null, menu:false, modal:null, demo:false, reveal:{}, deci:freshDeci(), signupErr:{}, loginErr:'', draft:null, login:null, testOut:null });
+    try{ renderInner(false); toast('The demo reset itself after an error.'); }
+    catch(e2){ $('#app').innerHTML = '<div style="padding:32px;font:15px/1.6 -apple-system,sans-serif;max-width:40em;margin:0 auto">'+
+      '<h1 style="font-size:20px">The demo could not start</h1><p>Reload the page. If it keeps happening, open your browser console and clear site data.</p></div>'; }
+  }
+}
+function renderInner(keepScroll){
   const y = window.scrollY;
   const app = $('#app');
   let html = '';
