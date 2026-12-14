@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:calc(var(--bar-h,0px) + env(safe-area-inset-top,0px))}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Decentro Signup Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,7 @@ a{color:inherit}
 /* ═════════════ WEBSITE ═════════════ */
 .web{font-family:var(--f-web);color:var(--w-ink);background:#fff;min-height:100%}
 .w-wrap{max-width:1200px;margin:0 auto;padding-inline:24px}
-.w-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#fff;border-bottom:1px solid #EDEDED}
+.w-nav{position:sticky;top:var(--bar-h,0px);z-index:20;background:#fff;border-bottom:1px solid #EDEDED}
 .w-nav .w-wrap{display:flex;align-items:center;gap:28px;min-height:76px}
 .wm{display:inline-flex;flex-direction:column;line-height:1;text-decoration:none;color:var(--w-ink);background:none;border:0;padding:0}
 .wm b{font-size:22px;font-weight:700;letter-spacing:.06em}
@@ -99,7 +99,7 @@ a{color:inherit}
 .w-foot nav button{background:none;border:0;color:inherit;padding:0}
 
 /* website auth pages */
-.w-auth{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:100vh}
+.w-auth{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:calc(100vh - var(--bar-h,0px))}
 .w-auth-art{background:linear-gradient(160deg,var(--w-tint),#DCEBFF);padding:48px 56px;display:flex;flex-direction:column;gap:32px}
 .w-auth-art h2{font-size:32px;line-height:1.25;font-weight:600;margin:40px 0 0;text-wrap:balance}
 .w-auth-art h2 span{color:var(--w-blue)}
@@ -154,7 +154,7 @@ a{color:inherit}
 .w-note{background:var(--w-tint);border-radius:16px;padding:14px 16px;font-size:13px;color:#24476F;display:flex;gap:10px;align-items:flex-start;line-height:1.55}
 
 /* setup overlay */
-.setup{position:fixed;inset:0;z-index:200;background:rgba(255,255,255,.96);display:flex;align-items:center;justify-content:center;font-family:var(--f-web)}
+.setup{position:fixed;inset:0;z-index:200;padding-top:var(--bar-h,0px);background:rgba(255,255,255,.96);display:flex;align-items:center;justify-content:center;font-family:var(--f-web)}
 .setup-card{width:min(420px,calc(100% - 32px));display:flex;flex-direction:column;gap:18px}
 .setup-card h2{margin:0;font-size:22px;font-weight:600}
 .setup-row{display:flex;gap:12px;align-items:center;font-size:15px;color:var(--w-grey);transition:color .2s}
@@ -165,8 +165,8 @@ a{color:inherit}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ═════════════ DASHBOARD ═════════════ */
-.dash{font-family:var(--f-dash);background:var(--d-surf);min-height:100vh;color:var(--d-fg)}
-.d-top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--d-bg);border-bottom:1px solid var(--d-bdr)}
+.dash{font-family:var(--f-dash);background:var(--d-surf);min-height:calc(100vh - var(--bar-h,0px));color:var(--d-fg)}
+.d-top{position:sticky;top:var(--bar-h,0px);z-index:30;background:var(--d-bg);border-bottom:1px solid var(--d-bdr)}
 .d-top-row{min-height:60px;padding:8px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
 .d-logo{display:flex;align-items:center;gap:9px;background:none;border:0;padding:0;color:#000}
 .logo{display:block;flex-shrink:0;max-width:100%}
@@ -195,7 +195,7 @@ a{color:inherit}
 .strip.lv{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok)}
 .strip button{margin-left:auto;background:none;border:0;padding:0;font-weight:700;color:inherit;text-decoration:underline}
 .d-body{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start}
-.d-side{background:#fff;border-right:1px solid var(--d-bdr);padding:14px 10px 24px;display:flex;flex-direction:column;gap:14px;min-height:calc(100vh - 100px);position:sticky;top:100px}
+.d-side{background:#fff;border-right:1px solid var(--d-bdr);padding:14px 10px 24px;display:flex;flex-direction:column;gap:14px;min-height:calc(100vh - 100px);position:sticky;top:calc(100px + var(--bar-h,0px))}
 .d-grp{display:flex;flex-direction:column;gap:2px}
 .d-grp-l{font-size:11px;font-weight:600;color:var(--d-muted);text-transform:uppercase;letter-spacing:.07em;padding:0 12px 4px}
 .nv{display:flex;align-items:center;gap:9px;height:40px;padding:0 12px;border-radius:var(--r);border:0;border-left:3px solid transparent;background:none;font-weight:500;color:var(--d-sub);text-align:left;width:100%}
@@ -282,7 +282,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
 
 /* activation */
 .act{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start}
-.rail{display:flex;flex-direction:column;gap:12px;position:sticky;top:120px}
+.rail{display:flex;flex-direction:column;gap:12px;position:sticky;top:calc(120px + var(--bar-h,0px))}
 .rail-h{padding:11px 14px;border-bottom:1px solid var(--d-bdr);background:var(--d-surf);font-size:11px;font-weight:700;color:var(--d-sub);text-transform:uppercase;letter-spacing:.08em;display:flex;justify-content:space-between}
 .rail ol{list-style:none;margin:0;padding:6px}
 .rs{display:flex;gap:11px;align-items:flex-start;padding:8px 10px;border-radius:var(--r-sm);width:100%;border:0;background:none;text-align:left}
@@ -370,7 +370,7 @@ select.fi{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns=
 .rv dd.miss{color:var(--d-muted);font-weight:400}
 
 /* modal, toast, chat, demo */
-.ov{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.45);display:flex;align-items:flex-start;justify-content:center;padding:max(64px,env(safe-area-inset-top,0px)) 16px 16px;overflow-y:auto}
+.ov{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.45);display:flex;align-items:flex-start;justify-content:center;padding:calc(var(--bar-h,0px) + max(24px,env(safe-area-inset-top,0px))) 16px 16px;overflow-y:auto}
 .mod{width:100%;max-width:520px;background:#fff;border-radius:12px;box-shadow:0 16px 48px rgba(0,0,0,.18);overflow:hidden;font-family:var(--f-dash)}
 .mod-b{padding:24px 26px;display:flex;flex-direction:column;gap:14px}
 .mod-b h2{margin:0;font-size:18px;font-weight:700;letter-spacing:-.2px}
@@ -400,18 +400,145 @@ select.fi{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns=
 .cb-i{display:flex;gap:7px;padding:10px 12px;border-top:1px solid var(--d-bdr)}
 .cb-i input{flex:1;min-width:0;height:36px;border:1px solid var(--d-bdr);border-radius:var(--r);padding:0 10px;font-size:12px}
 .cb-i input:focus{outline:none;border-color:#000}
-#demo{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:95;font-family:var(--f-dash)}
-.demo-btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:100px;border:1px dashed #94A3B8;background:#fff;color:var(--d-dark);font-size:12px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.08)}
-.demo-pop{position:absolute;bottom:44px;left:0;width:280px;background:#fff;border:1px dashed #94A3B8;border-radius:var(--r);box-shadow:0 12px 32px rgba(0,0,0,.12);padding:12px;display:flex;flex-direction:column;gap:6px}
-.demo-pop .lbl{font-size:10px;font-weight:700;color:var(--d-muted);text-transform:uppercase;letter-spacing:.08em;margin:6px 2px 2px}
-.demo-pop button{text-align:left;background:none;border:1px solid var(--d-bdr);border-radius:var(--r-sm);padding:8px 10px;font-size:12px;font-weight:600}
-.demo-pop button:hover:not(:disabled){background:var(--d-surf)}
-.demo-pop button:disabled{opacity:.4;cursor:not-allowed}
-.demo-pop .st{font-size:12px;color:var(--d-sub);padding:2px}
+/* ═════════════ DEMO DOCK ═════════════
+   Same control bar as the other Decentro demos: dark, sticky to the top, demo
+   chrome kept visually separate from the product it wraps. */
+:root{--bar-h:0px; --c-head:#11161D; --c-line:#222A34; --c-fg:#DCE3EC; --c-dim:#78839A; --c-key:#7FC4FF; --c-acc:#0092FF}
+#demo{position:sticky;top:0;z-index:150;font-family:var(--f-dash)}
+.dock{display:flex;align-items:center;gap:3px;flex-wrap:wrap;background:var(--c-head);border-bottom:1px solid var(--c-line);color:var(--c-fg);
+  padding:calc(5px + env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) 5px max(10px,env(safe-area-inset-left,0px))}
+.dock button{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;height:32px;padding:0 11px;border:0;border-radius:9px;background:transparent;
+  color:var(--c-dim);font-family:var(--f-dash);font-size:12px;font-weight:600;line-height:1;transition:background .14s,color .14s,transform .06s}
+.dock button:hover:not(:disabled){background:rgba(255,255,255,.11);color:var(--c-fg)}
+.dock button:active:not(:disabled){background:rgba(255,255,255,.2);color:#fff;transform:translateY(1px)}
+.dock button:disabled{opacity:.4;cursor:not-allowed}
+.dock button svg{width:15px;height:15px;flex:none}
+.dock .dlbl{font-size:12px;font-weight:600;line-height:1}
+.dock .tag{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:100px;background:rgba(255,255,255,.1);color:var(--c-key);
+  font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;flex:none;margin-right:5px}
+@keyframes fillnudge{0%,100%{box-shadow:0 0 0 0 rgba(127,196,255,0)}50%{box-shadow:0 0 0 4px rgba(127,196,255,.2)}}
+.dock .fill.ready{color:var(--c-key);background:rgba(127,196,255,.13);animation:fillnudge 2.4s ease-in-out infinite}
+.dock .fill.ready:hover{background:rgba(127,196,255,.22);color:#fff}
+.dock .fill.ready::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--c-key);flex:none}
+.dock .spacer{flex:1 1 auto;min-width:0}
+.dock .now{flex:0 1 auto;min-width:0;max-width:40ch;font-size:11.5px;font-weight:600;color:var(--c-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.dock .now b{color:var(--c-fg);font-weight:700}
+.dock-rest{display:flex;align-items:center;gap:4px;flex:none}
+.dock .more{display:none}
+.dock .more svg{transition:transform .22s cubic-bezier(.2,.8,.3,1)}
+.dock .more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.xctl{display:flex;align-items:center;gap:6px;order:10;flex:1 0 100%;min-width:0;overflow-x:auto;scrollbar-width:none;margin-top:5px;padding-top:7px;border-top:1px solid var(--c-line)}
+.xctl::-webkit-scrollbar{display:none}
+.xctl .xlbl{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c-dim);white-space:nowrap;padding-left:4px;flex:none}
+.xctl select{height:28px;max-width:230px;padding:0 24px 0 9px;border-radius:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:var(--c-fg);
+  font-family:var(--f-dash);font-size:11.5px;font-weight:600;appearance:none;flex:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--c-dim) 50%),linear-gradient(135deg,var(--c-dim) 50%,transparent 50%);
+  background-position:calc(100% - 13px) 12px,calc(100% - 9px) 12px;background-size:4px 4px,4px 4px;background-repeat:no-repeat}
+.xctl select option{background:var(--c-head);color:var(--c-fg)}
+.xctl .xbtn{height:28px;padding:0 11px;border-radius:8px;background:rgba(255,255,255,.08);color:var(--c-dim);font-size:11.5px;font-weight:600;white-space:nowrap}
+.xctl .xbtn:hover:not(:disabled){background:rgba(255,255,255,.16);color:var(--c-fg)}
+.xctl .xsep{width:1px;height:18px;background:var(--c-line);flex:none;margin:0 2px}
+@media (max-width:720px){
+  .dock{gap:2px;padding-bottom:6px}
+  .dock .now{display:none}
+  .dock button{padding:0 11px;height:34px}
+  .dock .fill .dlbl{display:none}
+  .dock .more{display:inline-flex;margin-left:auto}
+  /* Page-wise nav stays on screen — it's the control you reach for most while
+     walking someone through this. Previous / Next / Reset wait behind More. */
+  .dock .dock-rest{display:none}
+  .dock.open .dock-rest{display:flex;order:11;flex:1 0 100%;margin-top:5px;padding-top:7px;border-top:1px solid var(--c-line);flex-wrap:wrap}
+  .xctl select{max-width:170px}
+}
+
+/* ═════════════ DECI ═════════════ */
+.act.with-deci{grid-template-columns:260px minmax(0,1fr) 390px}
+.deci-col{position:sticky;top:calc(120px + var(--bar-h,0px));display:flex;flex-direction:column;gap:12px;min-width:0}
+.dc{background:#fff;border:1px solid var(--d-bdr);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden;max-height:calc(100vh - 150px - var(--bar-h,0px))}
+.dc-h{display:flex;align-items:center;gap:10px;padding:0 12px;height:56px;background:#000;color:#fff;flex-shrink:0}
+.dc-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--w-blue),var(--w-teal));display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff}
+.dc-h b{font-size:13px;display:block;line-height:1.2}
+.dc-h .st{display:block;font-size:10px;color:rgba(255,255,255,.65)}
+.dc-h .cl{margin-left:auto;width:28px;height:28px;border-radius:var(--r-sm);background:rgba(255,255,255,.12);border:0;color:#fff;flex-shrink:0}
+.dc-priv{display:flex;gap:7px;align-items:flex-start;padding:8px 12px;background:var(--info-bg);border-bottom:1px solid var(--info-bd);font-size:11px;color:var(--info);line-height:1.5}
+.dc-priv svg{flex-shrink:0;margin-top:1px}
+.dc-m{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px;min-height:200px}
+.dc-i{display:flex;gap:7px;padding:10px 12px;border-top:1px solid var(--d-bdr);flex-shrink:0}
+.dc-i input{flex:1;min-width:0;height:36px;border:1px solid var(--d-bdr);border-radius:var(--r);padding:0 10px;font-size:12px}
+.dc-i input:focus{outline:none;border-color:#000}
+.dc-i input:disabled{background:var(--d-surf);color:var(--d-muted)}
+.bub{max-width:90%;font-size:12px;line-height:1.6;padding:9px 11px}
+.bub.u{align-self:flex-end;background:#000;color:#fff;border-radius:var(--r) var(--r) 3px var(--r)}
+.bub.a{align-self:flex-start;background:var(--d-surf);border:1px solid var(--d-bdr);border-radius:var(--r) var(--r) var(--r) 3px}
+.bub code{background:#fff;border:1px solid var(--d-bdr);border-radius:4px;padding:1px 5px;font-size:11px;font-family:var(--f-mono)}
+.bub.sys{align-self:stretch;max-width:100%;background:none;border:0;padding:2px;font-size:11px;color:var(--d-muted);text-align:center}
+.wcard{align-self:stretch;max-width:100%;background:#fff;border:1px solid var(--d-bdr);border-radius:var(--r);padding:11px;display:flex;flex-direction:column;gap:9px;font-size:12px}
+.wcard .wt{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--d-sub);display:flex;align-items:center;gap:6px}
+.dz{border:1.5px dashed #CBD5E1;border-radius:var(--r);padding:14px 12px;text-align:center;font-size:12px;color:var(--d-muted);line-height:1.5}
+.dz.drag{border-color:#000;background:var(--d-surf)}
+.dz b{display:block;color:var(--d-fg);font-size:12px;margin-bottom:3px}
+.dlist{display:flex;flex-direction:column;gap:6px}
+.drow{display:flex;align-items:center;gap:8px;font-size:12px;padding:7px 9px;background:var(--d-surf);border:1px solid var(--d-bdr);border-radius:var(--r-sm)}
+.drow .nm{flex:1;min-width:0;font-weight:600;word-break:break-all}
+.drow .pr{font-size:10px;font-weight:700;color:var(--d-muted);white-space:nowrap}
+.drow.ok{background:var(--ok-bg);border-color:var(--ok-bd)}
+.drow.ok .pr{color:var(--ok)}
+.drow.bad{background:var(--err-bg);border-color:var(--err-bd)}
+.drow.bad .pr{color:var(--err)}
+.spin{width:13px;height:13px;border:2px solid var(--d-bdr);border-top-color:#000;border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+.tick{display:flex;flex-direction:column;gap:4px;font-size:12px}
+.tick div{display:flex;gap:7px;align-items:baseline;color:var(--d-sub)}
+.tick div span:first-child{color:var(--ok);flex-shrink:0;font-weight:700}
+.tick b{color:var(--d-fg);font-weight:600}
+.sec-in{display:flex;flex-direction:column;gap:7px}
+.sec-in .lk{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:600;color:var(--ok);background:var(--ok-bg);border:1px solid var(--ok-bd);border-radius:var(--r-sm);padding:6px 9px;line-height:1.45}
+.sec-in input{height:38px;border:1.5px solid var(--d-bdr);border-radius:var(--r);padding:0 11px;font-size:13px;font-family:var(--f-mono);letter-spacing:.04em;width:100%}
+.sec-in input:focus{outline:none;border-color:#000;box-shadow:0 0 0 3px rgba(0,0,0,.06)}
+.sec-in input.bad{border-color:#DC2626}
+.draft textarea{width:100%;min-height:76px;border:1px solid var(--d-bdr);border-radius:var(--r);padding:9px 10px;font-size:12px;line-height:1.6;resize:vertical;font-family:var(--f-dash)}
+.draft textarea:focus{outline:none;border-color:#000}
+.cfl{display:flex;flex-direction:column;gap:7px}
+.cfl .opt{display:flex;gap:9px;align-items:flex-start;border:1.5px solid var(--d-bdr);border-radius:var(--r);padding:9px 10px;background:#fff;text-align:left;width:100%}
+.cfl .opt:hover{border-color:#94A3B8}
+.cfl .opt[aria-pressed="true"]{border-color:#000;background:#FAFAFA}
+.cfl .opt b{display:block;font-size:12px;word-break:break-word}
+.cfl .opt span{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--d-muted);margin-top:2px}
+.wbtns{display:flex;flex-wrap:wrap;gap:6px}
+.sumgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;text-align:center}
+.sumgrid div{background:var(--d-surf);border:1px solid var(--d-bdr);border-radius:var(--r-sm);padding:8px 4px}
+.sumgrid b{display:block;font-size:17px;font-weight:700;line-height:1.1}
+.sumgrid span{display:block;font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--d-muted);margin-top:3px}
+.deci-cta{background:linear-gradient(135deg,#0B1220,#1E293B);border-radius:var(--r);padding:16px;color:#fff;display:flex;flex-direction:column;gap:10px}
+.deci-cta h3{margin:0;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.deci-cta p{margin:0;font-size:12px;line-height:1.6;color:#CBD5E1}
+.deci-cta .btn-w{background:#fff;color:#000;border-color:#fff;width:100%}
+.deci-cta .btn-w:hover{background:#E2E8F0}
+/* field provenance + confirm + suggestions */
+.src.doc{background:#F5F3FF;color:#5B21B6}
+.src.deci{background:#ECFEFF;color:#0E7490}
+.src.sec{background:var(--d-surf);color:var(--d-sub);border:1px solid var(--d-bdr)}
+.src.agent{background:#FFF7ED;color:#9A3412}
+.fw.needs .fi{border-color:var(--warn-dot);background:#FFFEFA}
+.cfm{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--warn)}
+.cfm .btn{height:24px;padding:0 9px;font-size:10px;border-radius:var(--r-sm)}
+.sug{background:#FFF7ED;border:1px solid #FED7AA;border-radius:var(--r-sm);padding:8px 10px;display:flex;flex-direction:column;gap:7px;font-size:11px;color:#9A3412;line-height:1.5}
+.sug .sv{font-weight:700;font-size:12px;color:var(--d-fg);word-break:break-word}
+.prov-t{width:100%;border-collapse:collapse;font-size:12px}
+.prov-t th{font-size:10px;font-weight:700;color:var(--d-muted);text-transform:uppercase;letter-spacing:.06em;padding:8px 10px;text-align:left;border-bottom:1px solid var(--d-bdr)}
+.prov-t td{padding:8px 10px;border-bottom:1px solid var(--d-surf);vertical-align:top}
+.prov-t tr:last-child td{border-bottom:0}
+.banner.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn)}
 
 /* responsive */
+@media (max-width: 1340px){
+  .act.with-deci{grid-template-columns:260px minmax(0,1fr)}
+  .deci-col{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));top:auto;width:min(390px,calc(100vw - 32px));z-index:92}
+  .dc{max-height:min(620px,calc(100vh - 120px));box-shadow:0 12px 40px rgba(0,0,0,.2)}
+  .deci-col .deci-cta{display:none}
+  body.deci-open #demo{display:none}
+}
 @media (max-width: 1080px){
-  .act{grid-template-columns:minmax(0,1fr)}
+  .act,.act.with-deci{grid-template-columns:minmax(0,1fr)}
   .rail{position:static}
   .w-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -448,9 +575,9 @@ select.fi{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns=
 }
 </style>
 
+<div id="demo"></div>
 <div id="app"></div>
 <div id="chat" hidden></div>
-<div id="demo" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -482,7 +609,11 @@ const I = {
   spark:'<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5C5.24 1.5 3 3.74 3 6.5c0 1.76.9 3.3 2.27 4.21L5 12h6l-.27-1.29C12.1 9.8 13 8.26 13 6.5c0-2.76-2.24-5-5-5zM6.5 12v1.5h3V12h-3z"/></svg>',
   x:'<svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>',
   mark:'<svg width="14" height="14" viewBox="0 0 16 16" fill="#fff" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1" opacity=".4"/></svg>',
-  google:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 8h5.5M8 5.5v5"/></svg>'
+  google:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 8h5.5M8 5.5v5"/></svg>',
+  shield:'<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1.8l5 1.9v4.1c0 3-2.1 5.4-5 6.4-2.9-1-5-3.4-5-6.4V3.7l5-1.9z"/><path d="M5.8 8l1.6 1.6L10.3 6.7"/></svg>',
+  clip:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M11 5.5L6.2 10.3a1.7 1.7 0 002.4 2.4l5-5a3.1 3.1 0 00-4.4-4.4l-5 5a4.5 4.5 0 006.4 6.4L13 12"/></svg>',
+  deci:'<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l1.5 3.6 3.6 1.5-3.6 1.5L8 11.4 6.5 7.8 2.9 6.3l3.6-1.5L8 1.2z"/><circle cx="12.4" cy="12.1" r="1.7"/></svg>',
+  undo:'<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8a5 5 0 105-5H3.5M3 3v3.5h3.5"/></svg>'
 };
 
 /* ───────────── Decentro logo (official SVG; currentColor = black or white variant) ───────────── */
@@ -634,11 +765,13 @@ const fresh = () => ({
   user:null, products:[], keys:null, liveKeys:null,
   checklist:{ keys:false, call:false, webhook:false, team:false },
   webhook:'', invites:[], tests:{},
-  kyb:{ step:1, done:[], values:{}, src:{}, docs:{}, declared:false, status:'not_started', appId:'', submittedAt:'', note:'' },
+  kyb:{ step:1, done:[], values:{}, src:{}, docs:{}, declared:false, status:'not_started', appId:'', submittedAt:'', note:'',
+        conf:{}, prov:{}, suggest:{}, deciRun:false, deciGaps:[] },
   agentRequested:false
 });
 let S = load() || fresh();
-const UI = { errors:{}, tt:null, menu:false, modal:null, demo:false, reveal:{}, chat:{ open:false, field:'', expl:'', msgs:[] }, signupErr:{}, loginErr:'', showPass:false, testOut:null };
+const freshDeci = () => ({ open:false, mode:'', field:'', expl:'', msgs:[], typing:false, busy:false, stage:'', pend:null });
+const UI = { errors:{}, tt:null, menu:false, modal:null, demo:false, reveal:{}, deci:freshDeci(), signupErr:{}, loginErr:'', showPass:false, testOut:null };
 
 function load(){ try{ const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
@@ -662,6 +795,38 @@ function copyText(text, label){
 }
 function initials(){ const u = S.user; return u ? ((u.first[0]||'') + (u.last[0]||'')).toUpperCase() : 'U'; }
 function stepCountDone(){ return STEPS.filter(s => s.id < 8 && (S.kyb.done.includes(s.id) || stepSkipped(s.id))).length + (S.kyb.status==='submitted'||approved() ? 1 : 0); }
+
+/* ───────────── Field provenance ─────────────
+   Every value carries where it came from, so compliance can see at a glance
+   whether a human, a government record, a document or Deci supplied it. */
+const DOC_NAME = id => (DOCS.find(d=>d.id===id)||{}).l || 'document';
+const DOC_SHORT = id => ({ coi:'incorporation cert.', moa:'MoA', board_res:'board resolution', nw_cert:'net worth cert.', gst:'GST certificate' }[id] || 'document');
+function srcMeta(code){
+  if(!code) return null;
+  if(code === 'SU') return { cls:'su', label:'From sign-up' };
+  if(code === 'MCA') return { cls:'mca', label:'From MCA' };
+  if(code === 'DECI') return { cls:'deci', label:'From chat with Deci' };
+  if(code === 'SEC') return { cls:'sec', label:'Entered securely' };
+  if(code === 'AGENT') return { cls:'agent', label:'Agent edit, you approved' };
+  if(code.indexOf('DOC:') === 0) return { cls:'doc', label:'From '+DOC_SHORT(code.slice(4)) };
+  return null;
+}
+function setVal(k, v, src){
+  S.kyb.values[k] = v;
+  if(src){
+    S.kyb.src[k] = src;
+    (S.kyb.prov[k] = S.kyb.prov[k] || []).push({ src:src, v:String(v), at:new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}) });
+    // Anything Deci read out of a document is unverified until the merchant looks at it.
+    if(src.indexOf('DOC:') === 0) delete S.kyb.conf[k]; else S.kyb.conf[k] = true;
+  }
+  delete UI.errors[k];
+  if(S.kyb.status === 'not_started') S.kyb.status = 'in_progress';
+}
+const needsConfirm = k => (S.kyb.src[k]||'').indexOf('DOC:') === 0 && !S.kyb.conf[k];
+function stepKeys(n){ return n===1 ? [] : (STEP_FIELDS[n] || []); }
+function allKeys(){ let o=[]; [2,3,4,5,6].forEach(n=>{ if(!stepSkipped(n)) o = o.concat(STEP_FIELDS[n]); }); return o; }
+const unconfirmed = () => allKeys().filter(needsConfirm);
+const filledCount = () => allKeys().filter(k => String(val(k)).trim()).length;
 
 /* ───────────── WEBSITE ───────────── */
 function wordmark(){ return '<button class="wm" data-act="w-home" aria-label="Decentro home">'+logo(36)+'</button>'; }
@@ -691,7 +856,7 @@ function renderHome(){
     '<div class="w-heroart" aria-label="How you get started"><span class="lbl">Live in three steps</span>'+
       '<div class="w-step"><span class="n">1</span><div><h4>Sign up</h4><p>Business email, company and the modules you want. About a minute.</p></div></div>'+
       '<div class="w-step"><span class="n">2</span><div><h4>Integrate in Sandbox</h4><p>Your Sandbox keys are waiting in the dashboard the moment you sign up.</p></div></div>'+
-      '<div class="w-step"><span class="n">3</span><div><h4>Go Live!</h4><p>Complete activation and upload documents from the same dashboard.</p></div></div>'+
+      '<div class="w-step"><span class="n">3</span><div><h4>Go Live!</h4><p>Upload your documents and Deci fills the activation form with you. Check it and submit.</p></div></div>'+
     '</div></section>'+
   '<div class="w-wrap w-trust">Trusted by <b>2000+ Indian businesses</b> for <b>10X faster</b> fintech launches</div>'+
   '<section class="w-sec soft" id="w-why"><div class="w-wrap"><h2>Why Decentro?</h2><p class="sub">Pick your modules, test them in Sandbox, and launch with our APIs and SDKs in days.</p>'+
@@ -700,7 +865,7 @@ function renderHome(){
     '<div class="w-grid3">'+
       '<div class="w-launch"><span class="ico">'+I.user+'</span><h3>Sign Up</h3><p>Create an account with your business email and pick the modules you need. No paperwork to start.</p></div>'+
       '<div class="w-launch"><span class="ico">'+I.key+'</span><h3>Integrate In Sandbox</h3><p>Sandbox keys appear in your dashboard straight away. Explore the docs and integrate from day one.</p></div>'+
-      '<div class="w-launch"><span class="ico">'+I.rocket+'</span><h3>Go Live!</h3><p>When you\'re ready, complete activation from your dashboard. Compliance reviews in 2–5 business days.</p></div>'+
+      '<div class="w-launch"><span class="ico">'+I.rocket+'</span><h3>Go Live!</h3><p>Deci reads your company papers and fills the activation form with you. You confirm and submit; compliance reviews in 2–5 business days.</p></div>'+
     '</div><div style="text-align:center;margin-top:32px"><button class="w-btn w-btn-g" data-act="w-signup">Get Started</button></div></div></section>'+
   '<section class="w-sec" id="w-products"><div class="w-wrap"><h2>Build the Future of Fintech</h2><p class="sub">The simplest fintech infrastructure platform.</p><div class="w-grid3">'+
     prods.map(p => '<article class="w-prod"><h3>'+p[0]+'</h3><p>'+p[1]+'</p><button data-act="w-signup" data-pre="'+p[2]+'">Try in Sandbox →</button></article>').join('')+
@@ -713,7 +878,7 @@ function authArt(on){
     '<h2>One account. <span>Sandbox today</span>, live when you\'re ready.</h2>'+
     '<ol><li class="'+(on>=1?'on':'')+'"><span class="n">1</span><div><b>Create your account</b><span>About a minute. No documents yet.</span></div></li>'+
     '<li><span class="n">2</span><div><b>Integrate in Sandbox</b><span>Keys wait in your dashboard, never in your inbox.</span></div></li>'+
-    '<li><span class="n">3</span><div><b>Go Live!</b><span>Activate and upload documents from the dashboard.</span></div></li></ol>'+
+    '<li><span class="n">3</span><div><b>Go Live!</b><span>Deci fills the activation form with you, from your documents.</span></div></li></ol>'+
     '<div class="w-auth-stats"><div><b>2000+</b><span>Customers</span></div><div><b>240M+</b><span>API Transactions</span></div><div><b>$5B+</b><span>Annual GTV</span></div></div></aside>';
 }
 function sErr(k){ return UI.signupErr[k] ? '<span class="w-err" id="e-'+k+'">'+esc(UI.signupErr[k])+'</span>' : ''; }
@@ -735,7 +900,6 @@ function renderSignup(){
     '<div class="w-field"><span class="lab" id="prod-l">What do you want to build? <i>*</i></span><div class="w-chips" role="group" aria-labelledby="prod-l">'+Object.keys(PRODUCTS).map(chip).join('')+'</div>'+(UI.signupErr.products?sErr('products'):'<span class="w-hint">Pick any. We enable these in your Sandbox and carry them into activation.</span>')+'</div>'+
     '<label class="w-check"><input type="checkbox" id="su-terms" data-d="terms"'+(d.terms?' checked':'')+'><span>I agree to Decentro\'s Terms of Service and Privacy Policy.</span></label>'+sErr('terms')+
     '<button type="submit" class="w-btn w-btn-g w-submit">Create account</button>'+
-    '<button type="button" class="w-btn w-btn-t" data-act="fill-signup" style="align-self:center;font-size:12px;color:var(--w-grey)">Demo: fill sample details</button>'+
   '</form><div class="w-bar">Prefer email? Reach us at <b>hello@decentro.tech</b></div></main></div></div>';
 }
 function renderLogin(){
@@ -812,7 +976,7 @@ function goLiveCard(){
   const filled = ['Company name','Contact email', S.products.length + ' product' + (S.products.length===1?'':'s')].join(' · ');
   return '<section class="card"><div class="card-h"><h2>Go live</h2><span class="r bdg '+(n?'b-warn':'b-grey')+'">'+(n?'In progress · '+n+'/8':'Not started')+'</span></div>'+
     '<div class="card-b" style="display:flex;flex-direction:column;gap:14px">'+
-    '<p style="margin:0;font-size:13px;line-height:1.6;color:var(--d-sub)">Activate your live account to get production keys. 8 steps, about 15 minutes. Your progress saves as you go.</p>'+
+    '<p style="margin:0;font-size:13px;line-height:1.6;color:var(--d-sub)">Activate your live account to get production keys. Upload your company papers and <strong>Deci fills most of it for you</strong> — you check it and submit. Your progress saves as you go.</p>'+
     '<div style="background:var(--d-surf);border:1px solid var(--d-bdr);border-radius:var(--r);padding:12px 14px"><div class="small" style="font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:11px;color:var(--d-sub)">Already filled from sign-up</div><div style="font-size:13px;margin-top:4px">'+filled+'</div></div>'+
     '<div style="display:flex;flex-direction:column;gap:4px"><div style="font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:11px;color:var(--d-sub)">Keep these handy</div>'+
       DOCS.filter(d=>d.req(S.products)).map(d=>'<span style="font-size:13px;color:var(--d-dark)">· '+d.l+'</span>').join('')+'</div>'+
@@ -917,11 +1081,18 @@ function fieldHTML(k){
   if(f.type==='select') input = '<select class="fi'+(err?' bad':'')+'" id="'+id+'" data-k="'+k+'">'+f.opts.map(o=>'<option value="'+esc(o)+'"'+(o===v?' selected':'')+'>'+(o||'Select a range')+'</option>').join('')+'</select>';
   else if(f.type==='textarea') input = '<textarea class="fi'+(err?' bad':'')+'" id="'+id+'" data-k="'+k+'" placeholder="'+esc(f.eg)+'">'+esc(v)+'</textarea>';
   else input = '<input class="fi'+(err?' bad':'')+'" id="'+id+'" data-k="'+k+'" type="'+(f.type||'text')+'" placeholder="'+esc(f.eg)+'" value="'+esc(v)+'"'+(err?' aria-invalid="true" aria-describedby="er-'+k+'"':'')+'>';
-  const tt = UI.tt===k ? '<div class="tt" role="dialog" aria-label="'+esc(f.l)+'"><div class="tt-h">'+esc(f.l)+'<button class="btn btn-g xs" data-act="tt-close" aria-label="Close">'+I.x+'</button></div><div class="tt-b">'+f.expl+(f.eg?'<div class="tt-eg"><span class="small" style="display:block;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em">Example</span>'+esc(f.eg)+'</div>':'')+'</div><div class="tt-f"><span>More questions?</span><button class="btn btn-p xs" data-act="ask-ai" data-k="'+k+'">'+I.spark+'Ask AI</button></div></div>' : '';
-  return '<div class="fw'+(f.full?' full':'')+'"><div class="fl"><label for="'+id+'">'+esc(f.l)+(f.req?' <i>*</i>':' <em>(optional)</em>')+'</label>'+
-    (src?'<span class="src '+(src==='MCA'?'mca':'su')+'">From '+(src==='MCA'?'MCA':'sign-up')+'</span>':'')+
+  const tt = UI.tt===k ? '<div class="tt" role="dialog" aria-label="'+esc(f.l)+'"><div class="tt-h">'+esc(f.l)+'<button class="btn btn-g xs" data-act="tt-close" aria-label="Close">'+I.x+'</button></div><div class="tt-b">'+f.expl+(f.eg?'<div class="tt-eg"><span class="small" style="display:block;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em">Example</span>'+esc(f.eg)+'</div>':'')+'</div><div class="tt-f"><span>More questions?</span><button class="btn btn-p xs" data-act="ask-deci" data-k="'+k+'">'+I.deci+'Ask Deci</button></div></div>' : '';
+  const m = srcMeta(src);
+  const need = needsConfirm(k);
+  const cfm = need ? '<div class="cfm">'+I.info+'<span>Deci read this from your '+esc(DOC_NAME(src.slice(4)))+'. Check it, then confirm.</span>'+
+    '<button class="btn btn-p xs" data-act="confirm-field" data-k="'+k+'">Looks right</button></div>' : '';
+  const sg = S.kyb.suggest[k];
+  const sug = sg ? '<div class="sug"><span>'+esc(sg.by)+' suggests a change'+(sg.note?': '+esc(sg.note):'')+'</span><span class="sv">'+esc(sg.value)+'</span>'+
+    '<div class="wbtns"><button class="btn btn-p xs" data-act="sug-accept" data-k="'+k+'">Accept</button><button class="btn btn-o xs" data-act="sug-reject" data-k="'+k+'">Keep mine</button></div></div>' : '';
+  return '<div class="fw'+(f.full?' full':'')+(need?' needs':'')+'"><div class="fl"><label for="'+id+'">'+esc(f.l)+(f.req?' <i>*</i>':' <em>(optional)</em>')+'</label>'+
+    (m?'<span class="src '+m.cls+'">'+esc(m.label)+'</span>':'')+
     '<button class="info-b" type="button" data-act="tt" data-k="'+k+'" aria-label="About '+esc(f.l)+'">i</button></div>'+input+
-    (err?'<span class="ferr" id="er-'+k+'">'+esc(err)+'</span>':(f.hint?'<span class="fhint">'+f.hint+'</span>':''))+tt+'</div>';
+    (err?'<span class="ferr" id="er-'+k+'">'+esc(err)+'</span>':(f.hint&&!need?'<span class="fhint">'+f.hint+'</span>':''))+cfm+sug+tt+'</div>';
 }
 function railHTML(){
   const cur = S.kyb.step;
@@ -937,15 +1108,16 @@ function railHTML(){
   }).join('');
   const help = S.agentRequested
     ? '<div class="banner ok" style="font-size:12px">'+I.check+'<span><strong>Agent help requested.</strong> Aishwarya K. will assign an agent. Their edits come to you for approval.</span></div>'
-    : '<button class="btn btn-p full sm" data-act="open-agent">Request an agent to help fill</button>';
+    : '<button class="btn btn-o full sm" data-act="open-agent">Request an agent to help fill</button>';
   return '<aside class="rail"><div class="card"><div class="rail-h"><span>8 steps · ~15 min</span><span>'+stepCountDone()+'/8</span></div><ol>'+items+'</ol></div>'+
-    '<div class="card"><div class="card-b" style="display:flex;flex-direction:column;gap:10px;padding:14px"><span style="font-size:11px;font-weight:700;color:var(--d-sub);text-transform:uppercase;letter-spacing:.07em">Need a hand?</span>'+help+
-    '<button class="btn btn-o full sm" data-act="open-chat">'+I.spark+'Ask AI about any field</button></div></div></aside>';
+    '<div class="card"><div class="card-b" style="display:flex;flex-direction:column;gap:10px;padding:14px"><span style="font-size:11px;font-weight:700;color:var(--d-sub);text-transform:uppercase;letter-spacing:.07em">Need a hand?</span>'+
+    '<button class="btn btn-p full sm" data-act="deci-fill">'+I.deci+(S.kyb.deciRun?'Continue with Deci':'Fill this with Deci')+'</button>'+
+    '<button class="btn btn-o full sm" data-act="deci-ask">'+I.spark+'Ask Deci about a field</button>'+help+'</div></div></aside>';
 }
 function pageActivate(){
   const st = S.kyb.status;
   if(st==='submitted' || st==='approved'){
-    return '<div class="ph"><div><h1>'+(st==='approved'?'Live activation':'Activate live account')+'</h1><p>'+esc(S.kyb.appId)+' · submitted '+esc(S.kyb.submittedAt)+'</p></div></div>'+
+    return '<div class="ph"><div><h1>'+(st==='approved'?'Live activation':'Activate live account')+'</h1><p>'+esc(S.kyb.appId)+' · submitted '+esc(S.kyb.submittedAt)+'</p></div><button class="btn btn-o sm" data-act="prov">'+I.shield+'Where each value came from</button></div>'+
     '<div class="act">'+railHTML()+'<div style="display:flex;flex-direction:column;gap:16px;min-width:0">'+activationStatusCard(false)+reviewSummary(true)+'</div></div>';
   }
   const n = S.kyb.step; const s = STEPS[n-1];
@@ -957,13 +1129,23 @@ function pageActivate(){
   else body = stepFields(n);
   const isLast = n===8;
   const nextLabel = isLast ? 'Submit application' : 'Continue';
-  const foot = '<div class="f-foot"><button class="btn btn-o" data-act="step-prev"'+(n===1?' disabled style="visibility:hidden"':'')+'>'+I.back+'Previous</button><div class="r"><button class="btn btn-g" data-act="save-exit">Save &amp; exit</button>'+(n>1&&n<7?'<button class="btn btn-g" data-act="fill-sample">Demo: fill sample</button>':'')+(n===7?'<button class="btn btn-g" data-act="sample-docs">Demo: attach samples</button>':'')+'<button class="btn btn-p" data-act="'+(isLast?'submit-kyb':'step-next')+'">'+nextLabel+(isLast?'':I.arrow)+'</button></div></div>';
+  const foot = '<div class="f-foot"><button class="btn btn-o" data-act="step-prev"'+(n===1?' disabled style="visibility:hidden"':'')+'>'+I.back+'Previous</button><div class="r"><button class="btn btn-g" data-act="save-exit">Save &amp; exit</button>'+'<button class="btn btn-p" data-act="'+(isLast?'submit-kyb':'step-next')+'">'+nextLabel+(isLast?'':I.arrow)+'</button></div></div>';
   const banner = st==='changes'
     ? '<div class="banner err">'+I.info+'<span><strong>Compliance asked for a change:</strong> '+esc(S.kyb.note)+' Fix it below and resubmit.</span></div>'
     : '<div class="banner info">'+I.info+'<span>Sandbox keeps working while you complete this. Nothing goes live until compliance approves.</span></div>';
+  // Deci's offer to do the whole thing, shown until the merchant has run it once.
+  const offer = (!S.kyb.deciRun && !UI.deci.open)
+    ? '<div class="deci-cta"><h3>'+I.deci+'Let Deci fill this for you</h3>'+
+      '<p>Upload your documents and answer a few questions in plain language. Deci reads your papers, pulls what it can from MCA, and fills the form. You check everything and submit.</p>'+
+      '<button class="btn btn-w" data-act="deci-fill">Start with Deci '+I.arrow+'</button></div>' : '';
+  const pend = stepKeys(n).filter(needsConfirm);
+  const confirmBar = pend.length
+    ? '<div class="banner warn">'+I.info+'<span><strong>'+pend.length+' value'+(pend.length===1?'':'s')+' on this step came from your documents.</strong> Check them against what you know, then confirm.</span>'+
+      '<button class="btn btn-p xs" data-act="confirm-step" style="margin-left:auto;flex-shrink:0">Confirm all</button></div>' : '';
+  const col = UI.deci.open ? '<div class="deci-col">'+deciPanel()+'</div>' : '';
   return '<div class="ph"><div><h1>Activate live account</h1><p>Step '+n+' of 8 · '+s.name+'</p></div><span class="small">Saved automatically</span></div>'+banner+
-  '<div class="act">'+railHTML()+'<div style="display:flex;flex-direction:column;gap:14px;min-width:0">'+tip+
-  '<section class="card"><div class="card-h"><h2>'+s.name+'</h2>'+(n>=2&&n<=5?'<span class="r bdg b-grey">Shared — all entities</span>':'')+(n===6?'<span class="r ents"><span class="etag e-dec">Decentro India</span><span class="etag e-dfin">Decfin India</span></span>':'')+'</div><div class="card-b">'+body+'</div>'+foot+'</section></div></div>';
+  '<div class="act'+(UI.deci.open?' with-deci':'')+'">'+railHTML()+'<div style="display:flex;flex-direction:column;gap:14px;min-width:0">'+offer+confirmBar+tip+
+  '<section class="card"><div class="card-h"><h2>'+s.name+'</h2>'+(n>=2&&n<=5?'<span class="r bdg b-grey">Shared — all entities</span>':'')+(n===6?'<span class="r ents"><span class="etag e-dec">Decentro India</span><span class="etag e-dfin">Decfin India</span></span>':'')+'</div><div class="card-b">'+body+'</div>'+foot+'</section></div>'+col+'</div>';
 }
 function step1(){
   const sel = svcs();
@@ -983,7 +1165,9 @@ function stepFields(n){
 }
 function step7(){
   const list = DOCS.filter(d => d.req(svcs()) || d.opt);
-  return '<p class="fsub">'+STEP_SUB[7]+' Based on your services: <strong>'+svcs().map(s=>PRODUCTS[s].label).join(', ')+'</strong>.</p>'+
+  const viaDeci = Object.keys(S.kyb.docs).filter(id => S.kyb.docs[id].viaDeci).length;
+  const note = viaDeci ? '<div class="banner ok" style="margin-bottom:14px">'+I.check+'<span><strong>'+viaDeci+' document'+(viaDeci===1?'':'s')+' already here.</strong> You gave '+(viaDeci===1?'it':'them')+' to Deci, so '+(viaDeci===1?'it is':'they are')+' attached to this application. Replace any of them if you have a better copy.</span></div>' : '';
+  return '<p class="fsub">'+STEP_SUB[7]+' Based on your services: <strong>'+svcs().map(s=>PRODUCTS[s].label).join(', ')+'</strong>.</p>'+note+
   list.map(d => {
     const f = S.kyb.docs[d.id]; const req = d.req(svcs());
     const label = '<div class="doc-l"><span>'+d.l+(req?' <i>*</i>':'')+'</span>'+(d.only?'<span class="bdg b-info">'+PRODUCTS[d.only].label+'</span>':'')+(d.opt?'<span class="bdg b-grey">Optional</span>':'')+(d.template?'<button class="btn btn-g xs" data-act="template">Get template</button>':'')+'</div>';
@@ -1001,8 +1185,15 @@ function reviewSummary(readonly){
   [2,3,4,5].forEach(n => out += sec(n, STEP_FIELDS[n].map(f)));
   if(needsPA()) out += sec(6, STEP_FIELDS[6].map(f));
   out += sec(7, DOCS.filter(d=>d.req(svcs())||S.kyb.docs[d.id]).map(d=>[d.l, S.kyb.docs[d.id] ? S.kyb.docs[d.id].name : '']));
-  if(readonly) return '<section class="card"><div class="card-h"><h2>Your submission</h2></div><div class="card-b">'+out+'</div></section>';
-  return out + '<label class="w-check" style="font-family:var(--f-dash);margin-top:6px;color:var(--d-sub)"><input type="checkbox" id="declare" data-act="declare"'+(S.kyb.declared?' checked':'')+' style="accent-color:#000"><span>I confirm these details are accurate and I\'m authorised to submit them for '+esc(val('co_name')||S.user.company)+'.</span></label>'+(UI.errors.declare?'<p class="ferr">'+UI.errors.declare+'</p>':'');
+  if(readonly) return '<section class="card"><div class="card-h"><h2>Your submission</h2><button class="btn btn-o xs r" data-act="prov">'+I.shield+'Sources</button></div><div class="card-b">'+out+'</div></section>';
+  const un = unconfirmed();
+  const warn = un.length
+    ? '<div class="banner warn" style="margin-bottom:12px">'+I.info+'<span><strong>'+un.length+' value'+(un.length===1?'':'s')+' still need'+(un.length===1?'s':'')+' your confirmation.</strong> Deci read '+(un.length===1?'it':'them')+' from your documents — '+
+      un.slice(0,3).map(k=>esc(FIELDS[k].l)).join(', ')+(un.length>3?' and '+(un.length-3)+' more':'')+'. You can\'t submit until you\'ve checked '+(un.length===1?'it':'them')+'.</span>'+
+      '<button class="btn btn-p xs" data-act="step-go" data-step="'+(STEP_FIELDS[2].includes(un[0])?2:STEP_FIELDS[3].includes(un[0])?3:STEP_FIELDS[4].includes(un[0])?4:STEP_FIELDS[5].includes(un[0])?5:6)+'" style="margin-left:auto;flex-shrink:0">Review '+(un.length===1?'it':'them')+'</button></div>'
+    : (S.kyb.deciRun ? '<div class="banner ok" style="margin-bottom:12px">'+I.check+'<span>You\'ve confirmed everything Deci filled. Nothing here was submitted without you seeing it.</span></div>' : '');
+  const srcBtn = '<div style="display:flex;justify-content:flex-end;margin-bottom:10px"><button class="btn btn-o xs" data-act="prov">'+I.shield+'Where each value came from</button></div>';
+  return warn + srcBtn + out + '<label class="w-check" style="font-family:var(--f-dash);margin-top:6px;color:var(--d-sub)"><input type="checkbox" id="declare" data-act="declare"'+(S.kyb.declared?' checked':'')+' style="accent-color:#000"><span>I have reviewed every detail above, including the ones Deci filled, and I confirm they are accurate. I\'m authorised to submit them for '+esc(val('co_name')||S.user.company)+'.</span></label>'+(UI.errors.declare?'<p class="ferr">'+UI.errors.declare+'</p>':'');
 }
 
 /* validation */
@@ -1023,7 +1214,10 @@ function validateStep(n){
     });
   }
   else if(n===7){ DOCS.forEach(d => { if(d.req(svcs()) && !S.kyb.docs[d.id]) e['doc_'+d.id] = 1; }); }
-  else if(n===8){ if(!S.kyb.declared) e.declare = 'Tick the declaration to submit.'; }
+  else if(n===8){
+    if(unconfirmed().length) e.declare = 'Confirm the values Deci read from your documents before submitting.';
+    else if(!S.kyb.declared) e.declare = 'Tick the declaration to submit.';
+  }
   UI.errors = e;
   return !Object.keys(e).length;
 }
@@ -1037,7 +1231,7 @@ function modalHTML(){
     const st = S.kyb.status; const n = stepCountDone();
     const rows = [
       ['Account created','Done · Sandbox active','d'],
-      ['Activation form', n ? n+' of 8 steps done' : '8 steps · about 15 minutes · partly filled from sign-up', st==='submitted'?'d':'a'],
+      ['Activation form', n ? n+' of 8 steps done' : 'Deci fills most of it from your documents · you confirm and submit', st==='submitted'?'d':'a'],
       ['Compliance review','2–5 business days · we email you at each stage', st==='submitted'?'a':''],
       ['Live keys','Issued here, under Developers › API keys','']
     ];
@@ -1051,6 +1245,20 @@ function modalHTML(){
     '<div class="fw"><div class="fl"><label for="rq-step">Which step do you need help with?</label></div><select class="fi" id="rq-step"><option>General help</option>'+STEPS.map(s=>'<option'+(s.id===S.kyb.step?' selected':'')+'>Step '+s.id+' · '+s.name+'</option>').join('')+'</select></div>'+
     '<div class="fw"><div class="fl"><label for="rq-note">What do you need? <em>(optional)</em></label></div><textarea class="fi" id="rq-note" placeholder="For example: not sure which documents apply to our entity type."></textarea></div></div>'+
     '<div class="mod-f"><button class="btn btn-o" data-act="modal-close">Cancel</button><button class="btn btn-p" data-act="agent-send">Send request</button></div></section></div>';
+  }
+  if(UI.modal==='prov'){
+    const keys = allKeys().filter(k => S.kyb.src[k] || String(val(k)).trim());
+    const rows = keys.map(k => {
+      const m = srcMeta(S.kyb.src[k]) || { cls:'sec', label:'Typed by you' };
+      const h = (S.kyb.prov[k]||[]);
+      const hist = h.length > 1 ? '<span class="small" style="display:block;margin-top:3px;font-size:10px">Changed '+(h.length-1)+'× · first from '+esc((srcMeta(h[0].src)||{}).label || 'you')+'</span>' : '';
+      return '<tr><td style="font-weight:600">'+esc(FIELDS[k].l)+'</td><td style="word-break:break-word">'+esc(String(val(k)).slice(0,60) || '—')+'</td>'+
+        '<td><span class="src '+m.cls+'">'+esc(m.label)+'</span>'+(needsConfirm(k)?'<span class="bdg b-warn" style="margin-left:4px">Unconfirmed</span>':'')+hist+'</td></tr>';
+    }).join('');
+    return '<div class="ov" data-act="modal-bg"><section class="mod" role="dialog" aria-modal="true" aria-labelledby="m-t" style="max-width:720px"><div class="mod-b"><h2 id="m-t">Where each value came from</h2>'+
+    '<p>Every field carries its source. Compliance sees this with the application, and so do you — nothing in here is unaccounted for.</p>'+
+    '<div class="tbwrap" style="border:1px solid var(--d-bdr);border-radius:var(--r);max-height:52vh;overflow-y:auto"><table class="prov-t"><thead><tr><th>Field</th><th>Value</th><th>Source</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'+
+    '<div class="mod-f"><button class="btn btn-p" data-act="modal-close">Close</button></div></section></div>';
   }
   if(UI.modal==='template'){
     return '<div class="ov" data-act="modal-bg"><section class="mod" role="dialog" aria-modal="true" aria-labelledby="m-t"><div class="mod-b"><h2 id="m-t">Board resolution template</h2><p>Copy this onto company letterhead and have at least two directors sign it.</p><pre class="code" style="white-space:pre-wrap">CERTIFIED TRUE COPY OF THE RESOLUTION PASSED BY THE BOARD OF DIRECTORS OF '+esc((val('co_name')||S.user.company).toUpperCase())+'\n\nRESOLVED THAT the company be onboarded with Decentro for '+esc(svcs().map(s=>PRODUCTS[s].svc).join(', '))+'.\n\nRESOLVED FURTHER THAT '+esc(val('dir_name')||'[DIRECTOR NAME]')+', '+esc(val('dir_desg')||'[DESIGNATION]')+', be authorised to sign all agreements and documents for this purpose.\n\nFor '+esc(val('co_name')||S.user.company)+'\n\n[Director 1 signature]      [Director 2 signature]</pre></div><div class="mod-f"><button class="btn btn-o" data-act="modal-close">Close</button><button class="btn btn-p" data-act="copy-template">Copy text</button></div></section></div>';
@@ -1080,7 +1288,10 @@ const AI_GENERAL = [
   {re:/net worth|crore/, a:'For a **Payment Aggregator licence**, RBI needs **net worth of at least ₹15 crore**, on a CA certificate dated within 3 months.'},
   {re:/sandbox|keys|test/, a:'Your **Sandbox keys keep working** throughout activation. Live keys are issued separately after approval.'},
   {re:/save|later|resume/, a:'Everything **saves as you type**. Leave anytime and pick up from the same step.'},
-  {re:/agent|help fill/, a:'Use **Request an agent** in the left panel. An agent can fill fields for you, and you approve their edits before anything is submitted.'}
+  {re:/agent|human|help fill/, a:'Use **Request an agent** in the left panel. A Decentro agent can fill or correct fields for you, and every edit they make comes to you as a suggestion you accept or reject. Nothing is submitted without you.'},
+  {re:/deci|fill.*(for me|form)|auto.?fill/, a:'I can take the whole form. Give me your **company papers** and I\'ll read them, cross-check against **MCA**, and ask you only for what\'s left. Say **fill this for me** to start.'},
+  {re:/secure|safe|privacy|see my|read my|store|data/, a:'I never see your **PAN, date of birth, home address or account number** — those go into a secure block that writes straight into the form. I only get told the field is filled. Everything I do fill is tagged with where it came from, and you confirm it before submission.'},
+  {re:/pdf|scan|read.*document|parse/, a:'Yes — **PDFs, JPGs and PNGs**. Fresh PDFs from the MCA portal read best. Please don\'t send PAN or Aadhaar cards; I\'ll ask for those numbers in a field I can\'t read.'}
 ];
 function aiReply(q, field, expl){
   const ql = q.toLowerCase(); const fl = (field||'').toLowerCase();
@@ -1096,32 +1307,592 @@ function aiReply(q, field, expl){
   return (ex || 'Here\'s what to enter for **'+field+'**.') + (eg?' Example: '+eg+'.':'') + ' Try asking *why is this needed?* or *where do I find it?*';
 }
 const md = t => esc(t).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>').replace(/`(.*?)`/g,'<code>$1</code>');
+/* Documents Deci will read. Identity cards are deliberately NOT on this list —
+   PAN, Aadhaar and account numbers are typed into a secure field instead, so the
+   values never pass through the model. */
+const DECI_DOCS = [
+  { id:'coi', name:'Certificate of Incorporation', fills:['co_name','entity_type','incorp_date','cin'] },
+  { id:'moa', name:'Memorandum of Association', fills:['reg_address','ubo_name','ubo_pct'] },
+  { id:'board_res', name:'Board resolution', fills:['dir_name','dir_desg'] },
+  { id:'nw_cert', name:'CA net worth certificate', fills:['networth','nw_cert_date','ca_firm','turnover'], only:'payments' },
+  { id:'gst', name:'GST registration certificate', fills:['gstin'] }
+];
+const SECURE_KEYS = ['co_pan','dir_pan','dir_dob','dir_address','account_no'];
+/* What a parsed document yields, for the demo. reg_address is deliberately a little
+   different from the MCA record so the conflict path can be shown. */
+function docValues(id){
+  const u = S.user;
+  return {
+    coi:{ co_name:(u.company||'Acme Finserv')+' Private Limited', entity_type:'Private Limited', incorp_date:'15/03/2018', cin:'U72900KA2018PTC112233' },
+    moa:{ reg_address:'5th Floor, Prestige Tower, Mahatma Gandhi Road, Bengaluru, Karnataka 560001', ubo_name:(u.first+' '+u.last), ubo_pct:'62' },
+    board_res:{ dir_name:(u.first+' '+u.last), dir_desg:'Managing Director' },
+    nw_cert:{ networth:'₹ 16,20,00,000', nw_cert_date:'02/09/2026', ca_firm:'M/s Sharma & Associates', turnover:'₹ 18,40,00,000' },
+    gst:{ gstin:'29AACCA1234B1ZK' }
+  }[id] || {};
+}
+const MCA_VALUES = { reg_address:'5th Floor, Prestige Tower, MG Road, Bengaluru 560001', din:'07423811' };
+const BANKS = { HDFC:'HDFC Bank', ICIC:'ICICI Bank', SBIN:'State Bank of India', UTIB:'Axis Bank', KKBK:'Kotak Mahindra Bank', YESB:'Yes Bank', PUNB:'Punjab National Bank', IDFB:'IDFC First Bank' };
+
+/* ───────────── Deci panel ───────────── */
+function deciPanel(){
+  const c = UI.deci;
+  const sub = c.mode === 'ask' ? (c.field ? esc(c.field) : 'Help with activation') : 'Filling your application';
+  const chips = (c.mode === 'ask' && c.msgs.length <= 1)
+    ? '<div class="qchips">'+(c.field?['Why is this needed?','Where do I find it?','Show an example','What format is valid?']:['What documents do I need?','How long does review take?','What is a UBO?','Can Deci fill this for me?']).map(q=>'<button data-act="deci-q" data-q="'+esc(q)+'">'+esc(q)+'</button>').join('')+'</div>' : '';
+  const body = c.msgs.map(deciMsg).join('') + chips + (c.typing ? '<div class="bub a">'+I.spark+' thinking…</div>' : '');
+  const lock = c.busy || (c.mode !== 'ask' && ['done','chatting','ifsc','interview'].indexOf(c.stage) < 0);
+  return '<section class="dc" aria-label="Deci">'+
+    '<div class="dc-h"><span class="dc-av">'+I.deci+'</span><div><b>Deci</b><span class="st">'+sub+'</span></div>'+
+      '<button class="cl" data-act="deci-close" aria-label="Close Deci">'+I.x+'</button></div>'+
+    (c.mode==='fill' ? '<div class="dc-priv">'+I.shield+'<span>Deci never sees your PAN, date of birth, address or account number. Those go into a secure field that writes straight to the form.</span></div>' : '')+
+    '<div class="dc-m" id="deci-m">'+body+'</div>'+
+    '<form class="dc-i" id="deci-form"><label class="sr" for="deci-in">Message Deci</label>'+
+      '<input id="deci-in" placeholder="'+(lock?'Deci is working…':(c.stage==='ifsc'?'e.g. HDFC0001234':c.stage==='interview'?'Type your answer…':'Ask Deci anything…'))+'" autocomplete="off" value="'+esc(c.inputVal||'')+'"'+(lock?' disabled':'')+'>'+
+      '<button class="btn btn-p xs" style="height:36px" type="submit"'+(lock?' disabled':'')+'>Send</button></form></section>';
+}
+function deciMsg(m, i){
+  if(m.r === 'u') return '<div class="bub u">'+esc(m.t)+'</div>';
+  if(m.r === 'sys') return '<div class="bub sys">'+md(m.t)+'</div>';
+  if(m.r === 'a') return '<div class="bub a">'+md(m.t)+'</div>';
+  const w = m.w;
+  if(w === 'docs'){
+    const picked = m.files || [];
+    return '<div class="wcard"><span class="wt">'+I.clip+'Your company papers</span>'+
+      (picked.length ? '<div class="dlist">'+picked.map(f=>'<div class="drow"><span class="fic">'+I.file+'</span><span class="nm">'+esc(f.name)+'</span><span class="pr">'+esc(f.size)+'</span></div>').join('')+'</div>'
+        : '<div class="dz" data-ddrop="1"><b>Drop your documents here</b>Certificate of Incorporation, MoA, board resolution, net worth certificate, GST certificate. PDF, JPG or PNG.</div>')+
+      (m.done ? '' : '<div class="wbtns"><label class="btn btn-o sm" for="deci-up">'+I.clip+'Choose files</label>'+
+        '<input class="sr" type="file" id="deci-up" multiple accept=".pdf,.jpg,.jpeg,.png" data-deci-up="1">'+
+        '<button class="btn btn-g sm" data-act="deci-samples">Demo: use sample set</button>'+
+        (picked.length?'<button class="btn btn-p sm" data-act="deci-read">Read '+picked.length+' document'+(picked.length===1?'':'s')+'</button>':'')+'</div>')+
+      '<span class="small" style="font-size:11px">Please don\'t upload PAN or Aadhaar cards. I\'ll ask for those numbers separately, in a field I can\'t read.</span></div>';
+  }
+  if(w === 'parse'){
+    return '<div class="wcard"><span class="wt">'+I.file+'Reading</span><div class="dlist">'+
+      m.rows.map(r=>'<div class="drow'+(r.state==='ok'?' ok':r.state==='bad'?' bad':'')+'">'+
+        (r.state==='busy'?'<span class="spin"></span>':r.state==='ok'?'<span style="color:var(--ok-dot);display:flex">'+I.check+'</span>':r.state==='bad'?'<span style="color:var(--err);display:flex">'+I.info+'</span>':'<span style="width:13px"></span>')+
+        '<span class="nm">'+esc(r.name)+'</span><span class="pr">'+esc(r.note||'')+'</span></div>').join('')+'</div></div>';
+  }
+  if(w === 'filled'){
+    return '<div class="wcard"><span class="wt">'+I.check+(m.title||'Filled into the form')+'</span><div class="tick">'+
+      m.items.map(it=>'<div><span>✓</span><span><b>'+esc(it[0])+'</b> — '+esc(it[1])+'</span></div>').join('')+'</div>'+
+      (m.note?'<span class="small" style="font-size:11px">'+esc(m.note)+'</span>':'')+'</div>';
+  }
+  if(w === 'conflict'){
+    const f = FIELDS[m.k];
+    return '<div class="wcard"><span class="wt">'+I.info+'Two versions of this</span>'+
+      '<span style="font-size:12px;line-height:1.6">Your <strong>'+esc(m.bLabel)+'</strong> and the <strong>MCA record</strong> give a different <strong>'+esc(f.l.toLowerCase())+'</strong>. Compliance goes by MCA, so I\'d use that one — but it\'s your call.</span>'+
+      '<div class="cfl">'+
+        '<button class="opt" data-act="deci-conflict" data-i="'+i+'" data-pick="a" aria-pressed="'+(m.pick==='a')+'"><div><b>'+esc(m.a)+'</b><span>MCA record · recommended</span></div></button>'+
+        '<button class="opt" data-act="deci-conflict" data-i="'+i+'" data-pick="b" aria-pressed="'+(m.pick==='b')+'"><div><b>'+esc(m.b)+'</b><span>'+esc(m.bLabel)+'</span></div></button>'+
+      '</div></div>';
+  }
+  if(w === 'secure'){
+    if(m.done) return '<div class="wcard"><span class="wt">'+I.lock+'Secure details</span><div class="tick">'+
+      m.keys.map(k=>'<div><span>✓</span><span><b>'+esc(FIELDS[k].l)+'</b> — saved to the form</span></div>').join('')+'</div>'+
+      '<span class="small" style="font-size:11px">These went straight into the application. I never saw the values.</span></div>';
+    return '<div class="wcard"><span class="wt">'+I.lock+'Secure details</span>'+
+      '<div class="sec-in"><span class="lk">'+I.shield+'<span>This block writes directly into the form. Deci can\'t read what you type here.</span></span>'+
+      m.keys.map(k=>{ const f=FIELDS[k]; const er=(m.err||{})[k];
+        return '<div><label for="sec-'+k+'" style="display:block;font-size:11px;font-weight:600;color:var(--d-sub);margin-bottom:4px">'+esc(f.l)+(k==='dir_pan'||k==='dir_dob'||k==='dir_address'?' (director)':'')+'</label>'+
+        '<input id="sec-'+k+'" data-sec="'+k+'" class="'+(er?'bad':'')+'" placeholder="'+esc(f.eg)+'" value="'+esc((m.vals||{})[k]||'')+'" autocomplete="off">'+
+        (er?'<span class="ferr" style="display:block;margin-top:3px">'+esc(er)+'</span>':'')+'</div>'; }).join('')+
+      '</div><div class="wbtns"><button class="btn btn-p sm" data-act="deci-secure-save" data-i="'+i+'">Save to form</button>'+
+      '<button class="btn btn-g sm" data-act="deci-secure-sample" data-i="'+i+'">Demo: use sample values</button></div></div>';
+  }
+  if(w === 'draft'){
+    if(m.done) return '<div class="wcard"><span class="wt">'+I.check+'Written into the form</span><div class="tick">'+
+      m.keys.map(k=>'<div><span>✓</span><span><b>'+esc(FIELDS[k].l)+'</b></span></div>').join('')+'</div></div>';
+    return '<div class="wcard"><span class="wt">'+I.spark+'My draft — edit anything</span>'+
+      '<span style="font-size:11px;color:var(--d-sub);line-height:1.5">RBI reads this section closely, so it\'s in your words, not mine, once you\'ve edited it.</span>'+
+      '<div class="draft"><textarea id="deci-draft" data-i="'+i+'">'+esc(m.text)+'</textarea></div>'+
+      '<div class="wbtns"><button class="btn btn-p sm" data-act="deci-draft-ok" data-i="'+i+'">Use this</button>'+
+      '<button class="btn btn-o sm" data-act="deci-draft-redo" data-i="'+i+'">Rewrite it</button></div></div>';
+  }
+  if(w === 'choice'){
+    return '<div class="wcard"><span class="wt">'+I.info+esc(m.title)+'</span><div class="wbtns">'+
+      m.opts.map((o,oi)=>'<button class="btn '+(m.pick===oi?'btn-p':'btn-o')+' sm" data-act="deci-choice" data-i="'+i+'" data-o="'+oi+'">'+esc(o.l)+'</button>').join('')+'</div></div>';
+  }
+  if(w === 'summary'){
+    return '<div class="wcard"><span class="wt">'+I.check+'Where we are</span>'+
+      '<div class="sumgrid"><div><b>'+m.filled+'</b><span>Filled</span></div><div><b>'+m.check+'</b><span>To confirm</span></div><div><b>'+m.gaps+'</b><span>Left for you</span></div></div>'+
+      (m.gapList && m.gapList.length ? '<span style="font-size:12px;line-height:1.6">I couldn\'t find '+m.gapList.map(g=>'<strong>'+esc(g)+'</strong>').join(', ')+'. They\'re marked on the form.</span>' : '<span style="font-size:12px;line-height:1.6">Every required field has a value.</span>')+
+      '<div class="wbtns"><button class="btn btn-p sm" data-act="deci-review">Take me to review '+I.arrow+'</button>'+
+      '<button class="btn btn-o sm" data-act="deci-agent">Get a human to check it</button></div></div>';
+  }
+  return '';
+}
+
+/* ───────────── Deci engine ───────────── */
+function dRender(){ render(true); }
+/* Keep the form on the step Deci is working on, so the merchant watches it fill. */
+function dStep(n){ if(!stepSkipped(n) && S.kyb.step !== n){ S.kyb.step = n; UI.errors = {}; UI.tt = null; } }
+function silentValid(n){ const keep = UI.errors; const ok = validateStep(n); UI.errors = keep; return ok; }
+function dMarkDone(){
+  for(let n = 1; n <= 7; n++){
+    if(stepSkipped(n)) continue;
+    if(silentValid(n)){ if(!S.kyb.done.includes(n)) S.kyb.done.push(n); }
+    else S.kyb.done = S.kyb.done.filter(x => x !== n);
+  }
+}
+function dPush(m){ UI.deci.msgs.push(m); dRender(); }
+function dSay(t, after, wait){
+  const c = UI.deci; c.typing = true; dRender();
+  setTimeout(()=>{ c.typing = false; c.msgs.push({ r:'a', t:t }); dRender(); if(after) after(); }, wait || (420 + Math.min(900, t.length * 9)));
+}
+function dSeq(list){ // list of [text] or functions, played in order
+  const next = () => { const item = list.shift(); if(!item) return; if(typeof item === 'function'){ item(); next(); } else dSay(item, next); };
+  next();
+}
+function deciOpen(mode, field){
+  const f = field ? FIELDS[field] : null;
+  UI.deci = freshDeci();
+  UI.deci.open = true; UI.deci.mode = mode;
+  if(mode === 'ask'){
+    UI.deci.field = f ? f.l : ''; UI.deci.expl = f ? f.expl : '';
+    UI.deci.msgs = [{ r:'a', t: f ? 'I can help with **'+f.l+'**. Ask me anything, or pick a question.' : 'Hi '+(S.user?S.user.first:'')+'. Ask me about any field, document or step — or say **fill this for me** and I\'ll take the whole form.' }];
+    UI.deci.stage = 'chatting'; UI.deci.focus = '#deci-in';
+    dRender();
+    return;
+  }
+  const resume = S.kyb.deciRun && Object.keys(S.kyb.docs).length > 0;
+  S.kyb.deciRun = true;
+  if(S.kyb.status === 'not_started') S.kyb.status = 'in_progress';
+  UI.deci.stage = 'docs';
+  dRender();
+  if(resume) return dSeq([ 'Picking up where we left off.', () => deciNext() ]);
+  dSeq([
+    'Hi '+(S.user?S.user.first:'')+'. I can fill most of this application for you.',
+    'Give me your company papers and I\'ll read what I can, check the rest against the MCA register, and ask you only for what\'s genuinely missing.',
+    () => dPush({ w:'docs', files:[], done:false })
+  ]);
+}
+/* Where to pick up, based on what the form is still missing. */
+function deciNext(){
+  if(SECURE_KEYS.some(k => !String(val(k)).trim())) return deciSecureStage();
+  if(!String(val('ifsc')).trim()){
+    UI.deci.busy = false; UI.deci.stage = 'ifsc'; UI.deci.focus = '#deci-in';
+    return dSay('What\'s the IFSC of your settlement account?');
+  }
+  if(!String(val('biz_model')).trim()) return deciInterview();
+  return deciTidy();
+}
+function deciAttach(files){
+  const m = UI.deci.msgs.filter(x=>x.w==='docs' && !x.done).pop(); if(!m) return;
+  m.files = (m.files||[]).concat(files);
+  dRender();
+}
+function deciSamples(){
+  const co = (S.user.company||'Company').replace(/[^A-Za-z0-9]+/g,'');
+  deciAttach(DECI_DOCS.filter(d=>!d.only || svcs().includes(d.only)).map(d=>({
+    id:d.id, name:d.id.toUpperCase()+'_'+co+'.pdf', size:(0.4+Math.random()*1.6).toFixed(1)+' MB', sample:true
+  })));
+}
+/* Reading the documents: progress per file, then fields land in the form. */
+function deciRead(){
+  const m = UI.deci.msgs.filter(x=>x.w==='docs' && !x.done).pop(); if(!m) return;
+  const files = m.files.slice(); m.done = true;
+  UI.deci.busy = true; UI.deci.stage = 'parsing';
+  // Attach to the application itself, so step 7 is satisfied too.
+  files.forEach(f => { const id = f.id || guessDoc(f.name); if(id) S.kyb.docs[id] = { name:f.name, size:f.size, sample:!!f.sample, viaDeci:true }; });
+  const rows = files.map(f => ({ name:f.name, state:'wait', note:'queued', id:f.id || guessDoc(f.name) }));
+  const pm = { w:'parse', rows:rows };
+  dPush(pm);
+  let i = 0;
+  const step = () => {
+    if(i >= rows.length) return setTimeout(deciAfterParse, 320);
+    const r = rows[i]; r.state = 'busy'; r.note = 'reading'; dRender();
+    setTimeout(() => {
+      const spec = DECI_DOCS.find(d => d.id === r.id);
+      if(!spec){ r.state = 'bad'; r.note = 'not recognised'; }
+      else {
+        const vals = docValues(r.id); const got = [];
+        Object.keys(vals).forEach(k => {
+          if(k === 'reg_address'){ UI.deci.addrFromDoc = vals[k]; got.push(k); return; } // held back for the MCA cross-check
+          if(!String(val(k)).trim() || S.kyb.src[k] === 'SU'){ setVal(k, vals[k], 'DOC:'+r.id); got.push(k); }
+        });
+        r.state = 'ok'; r.note = got.length + ' field' + (got.length===1?'':'s');
+        r.got = got;
+      }
+      i++; dMarkDone(); dRender(); step();
+    }, 620 + Math.random()*420);
+  };
+  setTimeout(step, 300);
+}
+function guessDoc(name){
+  const n = (name||'').toLowerCase();
+  if(/coi|incorp/.test(n)) return 'coi';
+  if(/moa|memorandum/.test(n)) return 'moa';
+  if(/board|resolution|res_/.test(n)) return 'board_res';
+  if(/nw|net.?worth/.test(n)) return 'nw_cert';
+  if(/gst/.test(n)) return 'gst';
+  return null;
+}
+function deciAfterParse(){
+  const read = ['co_name','entity_type','incorp_date','cin','dir_name','dir_desg','networth','nw_cert_date','ca_firm','turnover','gstin','ubo_name','ubo_pct']
+    .filter(k => (S.kyb.src[k]||'').indexOf('DOC:') === 0);
+  if(!read.length){
+    UI.deci.busy = false; UI.deci.stage = 'chatting';
+    return dSay('I couldn\'t get anything usable out of those. Fresh PDFs from the MCA portal read best — or we can go field by field and I\'ll guide you.');
+  }
+  dStep(2);
+  dSeq([
+    () => dPush({ w:'filled', title:'Read from your documents', items: read.map(k => [FIELDS[k].l, String(val(k)).slice(0,46)]), note:'Each of these is marked on the form for you to confirm — I read them, so you check them.' }),
+    'Your CIN is `'+val('cin')+'`. Let me cross-check the company against the MCA register.',
+    () => deciMCA()
+  ]);
+}
+function deciMCA(){
+  const pm = { w:'parse', rows:[{ name:'MCA · Company Master Data', state:'busy', note:'looking up' }] };
+  dPush(pm);
+  setTimeout(() => {
+    pm.rows[0].state = 'ok'; pm.rows[0].note = 'active';
+    setVal('din', MCA_VALUES.din, 'MCA');
+    dRender();
+    const docAddr = UI.deci.addrFromDoc;
+    dSeq([
+      () => dPush({ w:'filled', title:'Confirmed against MCA', items:[['Company status','Active'],['Legal company name', val('co_name')],[FIELDS.din.l, MCA_VALUES.din]] }),
+      () => {
+        if(docAddr && docAddr !== MCA_VALUES.reg_address){
+          UI.deci.busy = false;
+          dPush({ w:'conflict', k:'reg_address', a:MCA_VALUES.reg_address, b:docAddr, bLabel:'Memorandum of Association', pick:null });
+        } else { setVal('reg_address', MCA_VALUES.reg_address, 'MCA'); deciSecureStage(); }
+      }
+    ]);
+  }, 1100);
+}
+function deciConflict(idx, pick){
+  const m = UI.deci.msgs[idx]; if(!m || m.pick) return;
+  m.pick = pick;
+  const v = pick === 'a' ? m.a : m.b;
+  setVal(m.k, v, pick === 'a' ? 'MCA' : 'DOC:moa');
+  if(pick === 'a') S.kyb.conf[m.k] = true; // the merchant picked it deliberately, so it counts as checked
+  UI.deci.msgs.push({ r:'u', t: pick === 'a' ? 'Use the MCA version' : 'Use the one from our MoA' });
+  UI.deci.busy = true; dRender();
+  dSeq([
+    () => dPush({ w:'filled', items:[[FIELDS[m.k].l, v]], note:'Logged against '+(pick==='a'?'the MCA record':'your Memorandum of Association')+', so compliance can see which you chose and why.' }),
+    () => deciSecureStage()
+  ]);
+}
+function deciSecureStage(){
+  UI.deci.busy = true; UI.deci.stage = 'secure';
+  dStep(3);
+  const keys = SECURE_KEYS.filter(k => !String(val(k)).trim());
+  if(!keys.length) return deciInterview();
+  dSeq([
+    'Now the details I deliberately can\'t see.',
+    'PAN, date of birth, home address and your settlement account number go into a secure block that writes straight into the form. I get told the field is filled, never what\'s in it.',
+    () => dPush({ w:'secure', keys:keys, vals:{}, err:{}, done:false })
+  ]);
+}
+function deciSecureSave(idx){
+  const m = UI.deci.msgs[idx]; if(!m) return;
+  const vals = {}, err = {};
+  m.keys.forEach(k => {
+    const el = $('#sec-'+k); const v = (el ? el.value : (m.vals||{})[k] || '').trim();
+    vals[k] = v;
+    const f = FIELDS[k];
+    if(!v){ err[k] = 'Required.'; return; }
+    if(f.v && VALID[f.v]){
+      let t = v;
+      if(f.v==='pan') t = v.toUpperCase().replace(/\s/g,'');
+      if(f.v==='acct') t = v.replace(/\s/g,'');
+      if(!VALID[f.v][0].test(t)) err[k] = VALID[f.v][1]; else vals[k] = t;
+    }
+  });
+  m.vals = vals; m.err = err;
+  if(Object.keys(err).length){ dRender(); return; }
+  m.done = true;
+  m.keys.forEach(k => setVal(k, vals[k], 'SEC'));
+  dMarkDone(); dRender();
+  dSeq([
+    'Saved. Those five went into the form without passing through me.',
+    'What\'s the IFSC of that settlement account? It\'s on your cheque book or in your banking app.',
+    () => { UI.deci.busy = false; UI.deci.stage = 'ifsc'; UI.deci.focus = '#deci-in'; dStep(5); dRender(); }
+  ]);
+}
+function deciSecureSample(idx){
+  const m = UI.deci.msgs[idx]; if(!m) return;
+  const sample = { co_pan:'AACCA1234B', dir_pan:'ABCPS1234K', dir_dob:'12/04/1984', dir_address:'14, Palm Avenue, Indiranagar, Bengaluru 560038', account_no:'50100234567890' };
+  m.vals = {}; m.keys.forEach(k => m.vals[k] = sample[k] || ''); m.err = {};
+  dRender();
+}
+function deciIFSC(raw){
+  const t = String(raw).toUpperCase().replace(/\s/g,'');
+  if(!VALID.ifsc[0].test(t)){ return dSay('That doesn\'t look like an IFSC. It\'s 11 characters — four letters, a zero, then six more, like `HDFC0001234`.'); }
+  setVal('ifsc', t, 'DECI');
+  const bank = BANKS[t.slice(0,4)] || (t.slice(0,4).charAt(0) + t.slice(1,4).toLowerCase() + ' Bank');
+  setVal('bank_name', bank, 'DECI');
+  dMarkDone();
+  UI.deci.busy = true;
+  dSeq([
+    () => dPush({ w:'filled', items:[[FIELDS.ifsc.l, t],[FIELDS.bank_name.l, bank]], note:'We\'ll verify the account with a penny drop after you submit.' }),
+    () => deciInterview()
+  ]);
+}
+function deciInterview(){
+  UI.deci.busy = false; UI.deci.stage = 'interview';
+  dStep(needsPA() ? 6 : 2);
+  if(String(val('biz_model')).trim() && String(val('biz_desc')).trim()) return deciTidy();
+  dSeq([
+    'Two questions left that no document can answer.',
+    'In your own words: **who pays you, and who do you pay out to?** A sentence is plenty — I\'ll shape it into what RBI expects to see.',
+    () => { UI.deci.focus = '#deci-in'; dRender(); }
+  ]);
+}
+function deciDraftFrom(answer){
+  const co = val('co_name') || S.user.company;
+  const svc = svcs().map(s=>PRODUCTS[s].label).join(' and ');
+  const a = answer.trim().replace(/\s+/g,' ');
+  const core = a.charAt(0).toUpperCase() + a.slice(1).replace(/\.$/,'');
+  const text = core + '. '+co+' collects these payments through '+(svcs().includes('payments')?'UPI and NACH':'its '+svc+' integration')+
+    ', holds no customer funds beyond the settlement cycle, and settles to the end beneficiary on a T+1 basis net of our fee.';
+  UI.deci.busy = true;
+  dSeq([
+    'Here\'s how I\'d put it.',
+    () => dPush({ w:'draft', keys:['biz_model','biz_desc'], text:text, src:a, done:false })
+  ]);
+}
+function deciDraftOk(idx){
+  const m = UI.deci.msgs[idx]; if(!m) return;
+  const el = $('#deci-draft'); const text = (el ? el.value : m.text).trim();
+  if(!text){ return; }
+  const edited = el && el.value.trim() !== m.text.trim();
+  m.text = text; m.done = true;
+  setVal('biz_model', text, edited ? 'DECI' : 'DECI');
+  setVal('biz_desc', text.split('. ')[0] + '.', 'DECI');
+  dMarkDone(); dRender();
+  dSeq([ edited ? 'Your wording, in the form.' : 'In the form.', () => deciTidy() ]);
+}
+function deciDraftRedo(idx){
+  const m = UI.deci.msgs[idx]; if(!m) return;
+  const co = val('co_name') || S.user.company;
+  const el = $('#deci-draft'); const cur = el ? el.value : m.text;
+  const alts = [
+    (m.src ? m.src.charAt(0).toUpperCase()+m.src.slice(1).replace(/\.$/,'') : 'Customers pay us for our service') + '. Funds are collected into a Decentro virtual account in the name of '+co+', reconciled against the originating customer, and settled to the end beneficiary within one working day, net of our platform fee.',
+    'We operate a marketplace model. Buyers pay '+co+' through UPI and NACH, funds sit in the settlement account for no longer than the settlement cycle, and we pay out to registered sellers on T+1 after deducting our commission.'
+  ];
+  m.text = alts.find(a => a.trim() !== cur.trim()) || alts[0];
+  m.n = (m.n||0)+1;
+  dRender();
+  dSay('Try this one. Edit it freely — it reads better in your own words than in mine.');
+}
+function deciTidy(){
+  UI.deci.busy = true; UI.deci.stage = 'tidy';
+  if(!String(val('monthly_vol')).trim()){
+    dStep(5);
+    return dSeq([
+      'Roughly how much do you expect to collect once you\'re live? A best guess is fine, you can revise it later.',
+      () => { UI.deci.busy = false; dPush({ w:'choice', k:'monthly_vol', title:'Expected monthly volume',
+        opts: FIELDS.monthly_vol.opts.filter(Boolean).map(o=>({ l:o, v:o })), pick:null }); }
+    ]);
+  }
+  if(!String(val('ubo_nat')).trim()){
+    dStep(4);
+    return dSeq([
+      'Your MoA shows **'+esc(val('ubo_name')||'you')+'** holding '+esc(val('ubo_pct')||'62')+'%, so that\'s your beneficial owner. Indian national?',
+      () => { UI.deci.busy = false; dPush({ w:'choice', k:'ubo_nat', title:'Nationality of the beneficial owner',
+        opts:[{l:'Indian',v:'Indian'},{l:'Foreign national',v:'Other'}], pick:null }); }
+    ]);
+  }
+  if(!String(val('ubo_address')).trim() && String(val('dir_address')).trim() && val('ubo_name') === val('dir_name')){
+    dStep(4);
+    return dSeq([
+      'The owner and the director are the same person. Shall I use the same home address for both?',
+      () => { UI.deci.busy = false; dPush({ w:'choice', k:'ubo_same', title:'Beneficial owner\'s address',
+        opts:[{l:'Yes, same address',v:'same'},{l:'No, different',v:'diff'}], pick:null }); }
+    ]);
+  }
+  if(!String(val('existing_pg')).trim() && needsPA()){
+    dStep(6);
+    return dSeq([
+      'Last one. Are you using a payment gateway today?',
+      () => { UI.deci.busy = false; dPush({ w:'choice', k:'existing_pg', title:'Current payment gateway',
+        opts:[{l:'None',v:'None'},{l:'Razorpay',v:'Razorpay'},{l:'Cashfree',v:'Cashfree'},{l:'PayU',v:'PayU'}], pick:null }); }
+    ]);
+  }
+  return deciWrapUp();
+}
+function deciChoice(idx, oi){
+  const m = UI.deci.msgs[idx]; if(!m || m.pick !== null && m.pick !== undefined) return;
+  const o = m.opts[oi]; m.pick = oi;
+  UI.deci.msgs.push({ r:'u', t:o.l });
+  if(m.k === 'ubo_same'){
+    if(o.v === 'same'){ setVal('ubo_address', val('dir_address'), 'DECI'); setVal('ubo_id', val('dir_pan'), 'DECI'); }
+    else { S.kyb.deciGaps = Array.from(new Set((S.kyb.deciGaps||[]).concat([FIELDS.ubo_address.l]))); }
+  } else {
+    setVal(m.k, o.v, 'DECI');
+    if(m.k === 'ubo_nat' && o.v === 'Indian' && !String(val('ubo_id')).trim() && String(val('dir_pan')).trim() && val('ubo_name') === val('dir_name')) setVal('ubo_id', val('dir_pan'), 'DECI');
+  }
+  UI.deci.busy = true; dMarkDone(); dRender();
+  setTimeout(deciTidy, 420);
+}
+function deciWrapUp(){
+  UI.deci.stage = 'done'; UI.deci.busy = false;
+  dMarkDone();
+  const miss = allKeys().filter(k => FIELDS[k].req && !String(val(k)).trim()).map(k => FIELDS[k].l);
+  const gaps = Array.from(new Set((S.kyb.deciGaps||[]).concat(miss)));
+  dSeq([
+    'That\'s the form.',
+    () => dPush({ w:'summary', filled:filledCount(), check:unconfirmed().length, gaps:gaps.length, gapList:gaps }),
+    unconfirmed().length
+      ? 'Nothing goes to compliance until you\'ve confirmed what I read from your documents and ticked the declaration. That part is yours, not mine.'
+      : 'Have a read through, tick the declaration and submit whenever you\'re ready.'
+  ]);
+}
+/* Free text: routed by stage, so Deci stays useful even mid-flow. */
+function deciSend(q){
+  const c = UI.deci;
+  c.msgs.push({ r:'u', t:q }); dRender();
+  if(c.stage === 'ifsc') return setTimeout(()=>deciIFSC(q), 260);
+  if(c.stage === 'interview') return setTimeout(()=>deciDraftFrom(q), 420);
+  if(/fill (this|it|the form)|do it for me|fill my form/i.test(q) && c.mode !== 'fill') return setTimeout(()=>deciOpen('fill'), 320);
+  c.typing = true; dRender();
+  setTimeout(()=>{ c.typing=false; c.msgs.push({ r:'a', t:aiReply(q, c.field, c.expl) }); c.focus='#deci-in'; dRender(); }, 420 + Math.min(700, q.length*10));
+}
 function renderChat(){
   const el = $('#chat');
-  const show = S.screen==='dash' && S.page==='activate' && !['submitted','approved'].includes(S.kyb.status);
-  el.hidden = !show; if(!show) return;
-  const c = UI.chat;
-  if(!c.open){ el.innerHTML = '<button class="fab" data-act="open-chat">'+I.spark+'Ask AI</button>'; return; }
-  const chips = c.msgs.length <= 1 ? '<div class="qchips">'+(c.field?['Why is this needed?','Where do I find it?','Show an example','What format is valid?']:['What documents do I need?','How long does review take?','What is a UBO?','Do my Sandbox keys still work?']).map(q=>'<button data-act="ai-q" data-q="'+esc(q)+'">'+q+'</button>').join('')+'</div>' : '';
-  el.innerHTML = '<section class="cb" aria-label="Ask AI"><div class="cb-h"><div><b>Ask AI</b><span>'+(c.field?esc(c.field):'Help with activation')+'</span></div><button data-act="close-chat" aria-label="Close">'+I.x+'</button></div>'+
-  '<div class="cb-m" id="cb-m">'+c.msgs.map(m=>'<div class="msg '+(m.r==='u'?'u':'a')+'">'+(m.r==='u'?esc(m.t):md(m.t))+'</div>').join('')+chips+(c.typing?'<div class="msg a">…</div>':'')+'</div>'+
-  '<form class="cb-i" id="cb-form"><label class="sr" for="cb-in">Your question</label><input id="cb-in" placeholder="Ask about this step…" autocomplete="off"><button class="btn btn-p xs" style="height:36px" type="submit">Send</button></form></section>';
-  const m = $('#cb-m'); if(m) m.scrollTop = m.scrollHeight;
-}
-function askAI(q){
-  const c = UI.chat; c.msgs.push({ r:'u', t:q }); c.typing = true; renderChat();
-  setTimeout(()=>{ c.typing=false; c.msgs.push({ r:'a', t:aiReply(q, c.field, c.expl) }); renderChat(); const i=$('#cb-in'); if(i) i.focus(); }, 500 + Math.min(700, q.length*12));
+  const show = S.screen==='dash' && S.page==='activate' && !['submitted','approved'].includes(S.kyb.status) && !UI.deci.open;
+  el.hidden = !show; if(!show){ el.innerHTML = ''; return; }
+  el.innerHTML = '<button class="fab" data-act="'+(S.kyb.deciRun?'deci-fill':'deci-ask')+'">'+I.deci+(S.kyb.deciRun?'Continue with Deci':'Ask Deci')+'</button>';
 }
 
 /* ───────────── Demo controls ───────────── */
+function testCall(){
+  const ref = 'DEC'+rand(10,'0123456789ABCDEF');
+  UI.testOut = '<span class="c">$ curl -X POST https://in.staging.decentro.tech/[product-endpoint] \\\n    -H "client_id: '+esc(S.keys.id)+'" -H "client_secret: ••••"</span>\n\n{\n  <span class="s">"status"</span>: <span class="s">"SUCCESS"</span>,\n  <span class="s">"decentroTxnId"</span>: <span class="s">"'+ref+'"</span>,\n  <span class="s">"responseCode"</span>: <span class="n">"S00000"</span>,\n  <span class="s">"message"</span>: <span class="s">"Request processed in Sandbox"</span>\n}';
+  S.checklist.call = true; S.checklist.keys = true; render(true); toast('Test request succeeded');
+}
+function testProd(id){
+  S.tests[id] = S.tests[id] || [];
+  const amt = id === 'kyc' ? '—' : '₹ '+(Math.floor(Math.random()*90+10)*100).toLocaleString('en-IN');
+  S.tests[id].push({ ref:'DEC'+rand(10,'0123456789ABCDEF'), amt:amt, ok:Math.random()>.25, at:new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}), env:S.env });
+  if(S.env === 'sandbox'){ S.checklist.call = true; S.checklist.keys = true; }
+  render(true); toast(S.env === 'live' ? 'Created in Live' : 'Test request created');
+}
+/* One Demo fill button, whatever screen it's pressed on. */
+function doDemoFill(){
+  const ft = fillTarget(); if(!ft) return;
+  switch(ft.act){
+    case 'fill-signup':
+      UI.draft = Object.assign(UI.draft||{}, { first:'Arun', last:'Sharma', cc:'+91', phone:'9876543210', email:'arun@acmefinserv.com', company:'Acme Finserv', password:'decentro2026', terms:true });
+      if(!UI.draft.products || !UI.draft.products.length) UI.draft.products = ['payments','kyc'];
+      UI.signupErr = {}; render(true); toast('Sample sign-up details filled'); return;
+    case 'demo-fill-login':
+      UI.login = { email:S.user.email, password:S.user.password }; UI.loginErr = ''; render(true); toast('Credentials filled'); return;
+    case 'demo-fill-services': {
+      const v = S.kyb.values; v.services = (S.products && S.products.length) ? S.products.slice() : ['payments','kyc'];
+      S.products = Array.from(new Set(S.products.concat(v.services)));
+      delete UI.errors.services; render(true); toast('Services selected'); return;
+    }
+    case 'fill-sample': return fillSample();
+    case 'sample-docs': return attachSamples();
+    case 'demo-fill-review': {
+      const ks = unconfirmed(); ks.forEach(k => S.kyb.conf[k] = true);
+      S.kyb.declared = true; dMarkDone(); UI.errors = {}; render(true);
+      toast(ks.length ? ks.length+' value'+(ks.length===1?'':'s')+' confirmed and declaration ticked' : 'Declaration ticked'); return;
+    }
+    case 'demo-fill-hook':
+      S.webhook = 'https://api.acmefinserv.com/decentro/callback'; S.checklist.webhook = true; UI.hookErr = null;
+      render(true); toast('Sample webhook saved'); return;
+    case 'demo-fill-invite':
+      S.invites.push({ email:'priya@'+((S.user.email.split('@')[1])||'company.com'), role:'Developer' });
+      S.checklist.team = true; UI.invErr = null; render(true); toast('Sample teammate invited'); return;
+    case 'test-call': return testCall();
+    case 'test-prod': return testProd(ft.id);
+  }
+}
+/* ───────────── Demo dock ─────────────
+   Every screen in the demo, in the order someone would walk a client through it. */
+function screenList(){
+  const L = [];
+  const add = (id, l, fn, on) => L.push({ id:id, l:l, go:fn, on:!!on });
+  const dash = page => () => { S.session = true; UI.deci.open = false; S.screen = 'dash'; nav(page); };
+  add('web', 'Website · Home', () => go('home'), S.screen === 'home');
+  add('signup', 'Website · Sign up', () => { UI.signupErr = {}; UI.deci.open = false; go('signup'); }, S.screen === 'signup');
+  add('login', 'Website · Log in', () => { UI.loginErr = ''; go('login'); }, S.screen === 'login');
+  if(!S.user) return L;
+  const inDash = S.screen === 'dash';
+  add('dash', 'Dashboard · ' + (S.env === 'live' ? 'Live overview' : 'Home'), dash('home'), inDash && S.page === 'home');
+  S.products.forEach(p => PRODUCTS[p].pages.forEach(pg =>
+    add('p-'+pg[0], 'Product · ' + pg[1], dash('p-'+pg[0]), inDash && S.page === 'p-'+pg[0])));
+  add('keys', 'Developers · API keys', dash('keys'), inDash && S.page === 'keys');
+  add('hooks', 'Developers · Webhooks', dash('webhooks'), inDash && S.page === 'webhooks');
+  const locked = S.kyb.status === 'submitted' || approved();
+  if(locked){
+    add('act', 'Activation · ' + (approved() ? 'Approved' : 'Under review'), dash('activate'), inDash && S.page === 'activate');
+  } else {
+    STEPS.forEach(st => { if(stepSkipped(st.id)) return;
+      add('act'+st.id, 'Activation · Step '+st.id+' · '+st.short,
+        () => { S.session = true; S.screen = 'dash'; S.page = 'activate'; S.kyb.step = st.id; UI.errors = {}; UI.tt = null; render(); },
+        inDash && S.page === 'activate' && S.kyb.step === st.id);
+    });
+  }
+  add('team', 'Account · Team', dash('team'), inDash && S.page === 'team');
+  return L;
+}
+/* What "Demo fill" does on the screen you're looking at, and whether it has anything left to do. */
+function fillTarget(){
+  if(S.screen === 'signup') return { act:'fill-signup', ready: !(UI.draft && UI.draft.email) };
+  if(S.screen === 'login')  return { act:'demo-fill-login', ready: !!S.user && !(UI.login && UI.login.password) };
+  if(S.screen !== 'dash' || !S.user) return null;
+  if(S.page === 'webhooks') return { act:'demo-fill-hook', ready: !S.webhook };
+  if(S.page === 'team')     return { act:'demo-fill-invite', ready: !S.invites.length };
+  if(S.page === 'home')     return { act:'test-call', ready: !S.checklist.call };
+  if(S.page.indexOf('p-') === 0) return { act:'test-prod', id:S.page.slice(2), ready:true };
+  if(S.page === 'activate'){
+    if(S.kyb.status === 'submitted' || approved()) return null;
+    const n = S.kyb.step;
+    if(n === 1) return { act:'demo-fill-services', ready: !svcs().length };
+    if(n >= 2 && n <= 6) return { act:'fill-sample', ready: STEP_FIELDS[n].some(k => !String(val(k)).trim()) };
+    if(n === 7) return { act:'sample-docs', ready: DOCS.some(d => d.req(svcs()) && !S.kyb.docs[d.id]) };
+    if(n === 8) return { act:'demo-fill-review', ready: unconfirmed().length > 0 || !S.kyb.declared };
+  }
+  return null;
+}
+const DI = {
+  fill:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 5.5h16"/><path d="M4 11h10"/><path d="M4 16.5h7"/><path d="m15.5 19 2.2 2.2L22 16.8"/></svg>',
+  prev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M15 18l-6-6 6-6"/></svg>',
+  next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M9 6l6 6-6 6"/></svg>',
+  reset:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v5h-5"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m6 9 6 6 6-6"/></svg>'
+};
+function syncBarH(){
+  const d = document.querySelector('#demo .dock');
+  document.documentElement.style.setProperty('--bar-h', (d ? d.offsetHeight : 0) + 'px');
+}
 function renderDemo(){
   const el = $('#demo'); el.hidden = false;
+  const L = screenList();
+  const idx = L.findIndex(x => x.on);
+  const cur = idx >= 0 ? L[idx] : null;
+  const ft = fillTarget();
   const st = S.kyb.status;
-  if(!UI.demo){ el.innerHTML = '<button class="demo-btn" data-act="demo">Demo controls</button>'; return; }
-  el.innerHTML = '<div class="demo-pop" role="dialog" aria-label="Demo controls"><div class="st"><strong>Demo only</strong> — stands in for Decentro ops. Application: '+({not_started:'not started',in_progress:'in progress',submitted:'submitted',changes:'changes requested',approved:'approved'}[st]||st)+'.</div>'+
-  '<span class="lbl">Compliance</span><button data-act="demo-approve"'+(st==='submitted'?'':' disabled')+'>Approve the application</button><button data-act="demo-changes"'+(st==='submitted'?'':' disabled')+'>Request a change</button>'+
-  '<span class="lbl">Jump to</span><button data-act="w-home-keep">Website</button><button data-act="w-signup"'+(S.user?' disabled':'')+'>Sign up</button><button data-act="go-dash"'+(S.user?'':' disabled')+'>Dashboard</button>'+
-  '<span class="lbl">Reset</span><button data-act="demo-reset">Start the demo over</button></div><button class="demo-btn" data-act="demo">Close demo controls</button>';
+  const stLbl = { not_started:'not started', in_progress:'in progress', submitted:'submitted', changes:'changes requested', approved:'approved' }[st] || st;
+  const opts = L.map((x,i) => '<option value="'+i+'"'+(x.on?' selected':'')+'>'+esc(x.l)+'</option>').join('');
+  const canAct = S.user && st !== 'submitted' && !approved();
+  el.innerHTML = '<nav class="dock'+(UI.demo?' open':'')+'" aria-label="Demo controls">'+
+    '<span class="tag">Demo</span>'+
+    '<button class="fill'+(ft && ft.ready ? ' ready' : '')+'" data-act="demo-fill"'+(ft?'':' disabled')+
+      ' title="Demo fill — populate this screen">'+DI.fill+'<span class="dlbl">Demo fill</span></button>'+
+    '<span class="now">'+(cur?'<b>'+esc(cur.l.split(' · ')[0])+'</b> · '+esc(cur.l.split(' · ').slice(1).join(' · ')):'')+
+      (S.user && ['submitted','changes','approved'].indexOf(st) >= 0 ? ' · <b>'+esc(stLbl)+'</b>' : '')+'</span>'+
+    '<span class="spacer"></span>'+
+    '<div class="dock-rest">'+
+      '<button data-act="demo-prev"'+(idx>0?'':' disabled')+' aria-label="Previous screen">'+DI.prev+'<span class="dlbl">Previous</span></button>'+
+      '<button data-act="demo-next"'+(idx>=0&&idx<L.length-1?'':' disabled')+' aria-label="Next screen"><span class="dlbl">Next</span>'+DI.next+'</button>'+
+      '<button data-act="demo-reset" title="Start the demo over">'+DI.reset+'<span class="dlbl">Reset</span></button>'+
+    '</div>'+
+    '<button class="more" data-act="demo" aria-expanded="'+(!!UI.demo)+'" aria-label="More demo controls">'+DI.chev+'</button>'+
+    '<div class="xctl">'+
+      '<span class="xlbl">Go to</span><select id="demo-goto" aria-label="Jump to a screen">'+opts+'</select>'+
+      '<span class="xsep"></span><span class="xlbl">Deci</span>'+
+      '<button class="xbtn" data-act="deci-fill"'+(S.user&&canAct?'':' disabled')+'>'+(S.kyb.deciRun?'Continue Deci fill':'Run Deci fill')+'</button>'+
+      '<span class="xsep"></span><span class="xlbl">Ops</span>'+
+      '<button class="xbtn" data-act="demo-agent"'+(canAct?'':' disabled')+'>Agent suggests edits</button>'+
+      '<button class="xbtn" data-act="demo-approve"'+(st==='submitted'?'':' disabled')+'>Approve application</button>'+
+      '<button class="xbtn" data-act="demo-changes"'+(st==='submitted'?'':' disabled')+'>Request a change</button>'+
+    '</div></nav>';
+  syncBarH();
 }
 
 /* ───────────── Render ───────────── */
@@ -1137,6 +1908,9 @@ function render(keepScroll){
   else { S.screen='home'; html = renderHome(); }
   app.innerHTML = html + modalHTML();
   renderChat(); renderDemo();
+  document.body.classList.toggle('deci-open', !!UI.deci.open);
+  const dm = $('#deci-m'); if(dm) dm.scrollTop = dm.scrollHeight;
+  if(UI.deci.focus){ const fe = $(UI.deci.focus); if(fe && !fe.disabled) try{ fe.focus({ preventScroll:true }); }catch(err){ fe.focus(); } UI.deci.focus = null; }
   if(keepScroll) window.scrollTo(0, y); else window.scrollTo(0, 0);
   clearInterval(typedTimer);
   if(S.screen==='home' && !matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -1207,7 +1981,7 @@ function submitKyb(){
   const re = S.kyb.status==='changes';
   S.kyb.status='submitted'; S.kyb.submittedAt=today(); if(!S.kyb.appId) S.kyb.appId='KYB-2026-'+rand(4,'0123456789'); S.kyb.note='';
   if(!S.kyb.done.includes(8)) S.kyb.done.push(8);
-  UI.chat.open=false; S.page='home'; render();
+  UI.deci.open=false; S.page='home'; render();
   toast(re ? 'Resubmitted. Compliance has been notified.' : 'Submitted. Compliance reviews in 2–5 business days.');
 }
 function fetchMCA(){
@@ -1275,22 +2049,12 @@ document.addEventListener('click', e => {
     case 'menu': UI.menu=!UI.menu; return render(true);
     case 'notif': toast(S.kyb.status==='changes'?'Compliance asked for a change on your application.':approved()?'Your live account is active.':'No new notifications'); return;
     case 'docs': toast('API docs open in a new tab in the product.'); return;
-    case 'logout': S.session=false; S.env='sandbox'; UI.menu=false; UI.chat.open=false; go('home'); toast('Logged out'); return;
+    case 'logout': S.session=false; S.env='sandbox'; UI.menu=false; UI.deci=freshDeci(); go('home'); toast('Logged out'); return;
     case 'reveal': UI.reveal[d.id]=!UI.reveal[d.id]; return render(true);
     case 'copy': copyText(d.val, d.label); if(d.label==='client_secret' || d.label==='client_id'){ if(!S.checklist.keys){ S.checklist.keys=true; render(true); } } return;
     case 'rotate': S.keys.secret='sbx_'+rand(28); UI.reveal.sbx=true; render(true); toast('Sandbox secret rotated. Update it in your test environment.'); return;
-    case 'test-call': {
-      const ref = 'DEC'+rand(10,'0123456789ABCDEF');
-      UI.testOut = '<span class="c">$ curl -X POST https://in.staging.decentro.tech/[product-endpoint] \\\n    -H "client_id: '+esc(S.keys.id)+'" -H "client_secret: ••••"</span>\n\n{\n  <span class="s">"status"</span>: <span class="s">"SUCCESS"</span>,\n  <span class="s">"decentroTxnId"</span>: <span class="s">"'+ref+'"</span>,\n  <span class="s">"responseCode"</span>: <span class="n">"S00000"</span>,\n  <span class="s">"message"</span>: <span class="s">"Request processed in Sandbox"</span>\n}';
-      S.checklist.call=true; S.checklist.keys=true; render(true); toast('Test request succeeded'); return;
-    }
-    case 'test-prod': {
-      const id = d.id; S.tests[id] = S.tests[id] || [];
-      const amt = id==='kyc' ? '—' : '₹ '+(Math.floor(Math.random()*90+10)*100).toLocaleString('en-IN');
-      S.tests[id].push({ ref:'DEC'+rand(10,'0123456789ABCDEF'), amt:amt, ok:Math.random()>.25, at:new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}), env:S.env });
-      if(S.env==='sandbox'){ S.checklist.call=true; S.checklist.keys=true; }
-      render(true); toast(S.env==='live'?'Created in Live':'Test request created'); return;
-    }
+    case 'test-call': return testCall();
+    case 'test-prod': return testProd(d.id);
     case 'open-agent': UI.modal='agent'; return render(true);
     case 'agent-send': S.agentRequested=true; UI.modal=null; render(true); toast('Request sent. Your account manager will assign an agent.'); return;
     case 'template': UI.modal='template'; return render(true);
@@ -1311,39 +2075,104 @@ document.addEventListener('click', e => {
     case 'submit-kyb': return submitKyb();
     case 'tt': UI.tt = UI.tt===d.k ? null : d.k; return render(true);
     case 'tt-close': UI.tt=null; return render(true);
-    case 'ask-ai': { const f = FIELDS[d.k]; UI.tt=null; UI.chat = { open:true, field:f.l, expl:f.expl, msgs:[{ r:'a', t:'I can help with **'+f.l+'**. Ask anything, or pick a question.' }] }; render(true); const i=$('#cb-in'); if(i) i.focus(); return; }
-    case 'open-chat': UI.chat = { open:true, field:'', expl:'', msgs:[{ r:'a', t:'Hi '+(S.user?S.user.first:'')+'. Ask about any field, document or step, or pick a question below.' }] }; renderChat(); { const i=$('#cb-in'); if(i) i.focus(); } return;
-    case 'close-chat': UI.chat.open=false; return renderChat();
-    case 'ai-q': return askAI(d.q);
+    case 'ask-deci': UI.tt=null; return deciOpen('ask', d.k);
+    case 'deci-ask': return deciOpen('ask');
+    case 'deci-fill': if(UI.deci.open && UI.deci.mode==='fill' && UI.deci.busy) return; return deciOpen('fill');
+    case 'deci-close': UI.deci.open=false; UI.deci.focus=null; return render(true);
+    case 'deci-q': return deciSend(d.q);
+    case 'deci-samples': return deciSamples();
+    case 'deci-read': return deciRead();
+    case 'deci-conflict': return deciConflict(+d.i, d.pick);
+    case 'deci-secure-save': return deciSecureSave(+d.i);
+    case 'deci-secure-sample': return deciSecureSample(+d.i);
+    case 'deci-draft-ok': return deciDraftOk(+d.i);
+    case 'deci-draft-redo': return deciDraftRedo(+d.i);
+    case 'deci-choice': return deciChoice(+d.i, +d.o);
+    case 'deci-review': UI.deci.open=false; return setStep(8);
+    case 'deci-agent': UI.modal='agent'; return render(true);
+    case 'prov': UI.modal='prov'; return render(true);
+    case 'confirm-field': S.kyb.conf[d.k]=true; dMarkDone(); save(); render(true); toast('Confirmed'); return;
+    case 'confirm-step': { const ks=stepKeys(S.kyb.step).filter(needsConfirm); ks.forEach(k=>S.kyb.conf[k]=true); dMarkDone(); save(); render(true); toast(ks.length+' value'+(ks.length===1?'':'s')+' confirmed'); return; }
+    case 'sug-accept': { const sg=S.kyb.suggest[d.k]; if(!sg) return; setVal(d.k, sg.value, 'AGENT'); delete S.kyb.suggest[d.k]; save(); render(true); toast('Change accepted'); return; }
+    case 'sug-reject': delete S.kyb.suggest[d.k]; save(); render(true); toast('Suggestion dismissed. Your value stays.'); return;
     case 'demo': UI.demo=!UI.demo; return renderDemo();
+    case 'demo-fill': return doDemoFill();
+    case 'demo-prev': case 'demo-next': {
+      const L = screenList(); const i = L.findIndex(x=>x.on);
+      const t = L[i + (a==='demo-next' ? 1 : -1)];
+      if(t) t.go();
+      return;
+    }
     case 'demo-approve': S.kyb.status='approved'; S.liveKeys={ id: slug(S.user.company)+'_live', secret:'live_'+rand(32) }; UI.demo=false; render(true); toast('Approved. The Live switch is now unlocked.'); return;
     case 'demo-changes': S.kyb.status='changes'; S.kyb.note='The board resolution must be signed by at least two directors. Upload a signed copy.'; delete S.kyb.docs.board_res; S.kyb.done = S.kyb.done.filter(x=>x!==7 && x!==8); S.kyb.step=7; UI.demo=false; render(true); toast('Compliance requested a change'); return;
-    case 'demo-reset': try{ localStorage.removeItem(KEY); }catch(err){} S = fresh(); Object.assign(UI, { errors:{}, tt:null, menu:false, modal:null, demo:false, reveal:{}, chat:{ open:false, field:'', expl:'', msgs:[] }, signupErr:{}, loginErr:'', draft:null, login:null, testOut:null }); render(); toast('Demo reset'); return;
+    case 'demo-agent': {
+      // An agent reviewing the application proposes two corrections. The merchant decides.
+      const picks = [
+        ['dir_desg','Director', 'MCA lists the designation as Director, not Managing Director.'],
+        ['monthly_vol','₹1Cr – ₹10Cr / month','Your stated turnover suggests this band fits better.']
+      ].filter(p => String(val(p[0])).trim() && String(val(p[0])).trim() !== p[1]);
+      if(!picks.length){ toast('Nothing for an agent to suggest yet. Fill a few fields first.'); return; }
+      picks.forEach(p => S.kyb.suggest[p[0]] = { value:p[1], by:'Aishwarya K.', note:p[2] });
+      S.agentRequested = true; UI.demo = false;
+      const first = picks[0][0];
+      S.kyb.step = STEP_FIELDS[3].includes(first) ? 3 : STEP_FIELDS[5].includes(first) ? 5 : S.kyb.step;
+      S.page = 'activate'; render(); toast('An agent suggested '+picks.length+' change'+(picks.length===1?'':'s')+'. You decide.');
+      return;
+    }
+    case 'demo-reset': try{ localStorage.removeItem(KEY); }catch(err){} S = fresh(); Object.assign(UI, { errors:{}, tt:null, menu:false, modal:null, demo:false, reveal:{}, deci:freshDeci(), signupErr:{}, loginErr:'', draft:null, login:null, testOut:null }); render(); toast('Demo reset'); return;
   }
 });
 document.addEventListener('input', e => {
   const t = e.target;
+  if(t.id === 'deci-in'){ UI.deci.inputVal = t.value; return; }
+  if(t.dataset.sec){ const m = UI.deci.msgs.filter(x=>x.w==='secure' && !x.done).pop(); if(m){ m.vals = m.vals || {}; m.vals[t.dataset.sec] = t.value; } return; }
+  if(t.id === 'deci-draft'){ const m = UI.deci.msgs[+t.dataset.i]; if(m) m.text = t.value; return; }
   if(t.dataset.d && UI.draft){ UI.draft[t.dataset.d] = t.type==='checkbox' ? t.checked : t.value; if(UI.signupErr[t.dataset.d]){ t.classList.remove('bad'); } return; }
   if(t.dataset.l && UI.login){ UI.login[t.dataset.l] = t.value; return; }
   if(t.dataset.k){ S.kyb.values[t.dataset.k] = t.value; if(S.kyb.src[t.dataset.k]==='SU' || S.kyb.src[t.dataset.k]==='MCA'){ /* keep source chip until changed */ } if(UI.errors[t.dataset.k]){ t.classList.remove('bad'); } if(S.kyb.status==='not_started') S.kyb.status='in_progress'; save(); }
 });
 document.addEventListener('change', e => {
   const t = e.target;
+  if(t.id === 'demo-goto'){ const L = screenList(); const x = L[+t.value]; if(x) x.go(); return; }
   if(t.dataset.d && UI.draft){ UI.draft[t.dataset.d] = t.type==='checkbox' ? t.checked : t.value; return; }
   if(t.dataset.k){ S.kyb.values[t.dataset.k] = t.value; save(); return; }
   if(t.dataset.doc && t.files && t.files[0]) setDoc(t.dataset.doc, t.files[0]);
+  if(t.dataset.deciUp && t.files && t.files.length){
+    const ok = [], bad = [];
+    Array.from(t.files).forEach(f => {
+      if(f.size > 10*1024*1024 || !/\.(pdf|jpe?g|png)$/i.test(f.name)) return bad.push(f.name);
+      const kb = f.size/1024;
+      ok.push({ name:f.name, size: kb > 1024 ? (kb/1024).toFixed(1)+' MB' : Math.max(1,Math.round(kb))+' KB', id: guessDoc(f.name) });
+    });
+    if(bad.length) toast(bad.length+' file'+(bad.length===1?'':'s')+' skipped. Use PDF, JPG or PNG under 10 MB.');
+    if(ok.length) deciAttach(ok);
+  }
 });
 document.addEventListener('submit', e => {
   e.preventDefault();
   const id = e.target.id;
   if(id==='signup-form') return submitSignup();
   if(id==='login-form') return submitLogin();
-  if(id==='cb-form'){ const i=$('#cb-in'); const q=i.value.trim(); if(q) askAI(q); return; }
+  if(id==='deci-form'){ const i=$('#deci-in'); const q=i.value.trim(); if(q){ i.value=''; UI.deci.inputVal=''; UI.deci.focus='#deci-in'; deciSend(q); } return; }
   if(id==='hook-form'){ const v = $('#hook-url').value.trim(); if(!/^https:\/\/[^\s.]+\.[^\s]+/.test(v)){ UI.hookErr='Enter an HTTPS URL, like https://api.yourcompany.com/callback.'; return render(true); } UI.hookErr=null; S.webhook=v; S.checklist.webhook=true; render(true); toast('Webhook saved'); return; }
   if(id==='invite-form'){ const v=$('#inv-email').value.trim(); if(!VALID.email[0].test(v)){ UI.invErr='Enter a valid email address.'; return render(true); } UI.invErr=null; S.invites.push({ email:v, role:$('#inv-role').value }); S.checklist.team=true; render(true); toast('Invite sent to '+v); return; }
 });
 ['dragover','dragleave','drop'].forEach(ev => document.addEventListener(ev, e => {
-  const z = e.target.closest && e.target.closest('[data-drop]'); if(!z) return;
+  if(!e.target.closest) return;
+  const dz = e.target.closest('[data-ddrop]');
+  if(dz){
+    e.preventDefault();
+    if(ev==='dragover') dz.classList.add('drag');
+    else if(ev==='dragleave') dz.classList.remove('drag');
+    else {
+      dz.classList.remove('drag');
+      const ok = Array.from(e.dataTransfer.files || []).filter(f => f.size <= 10*1024*1024 && /\.(pdf|jpe?g|png)$/i.test(f.name))
+        .map(f => { const kb=f.size/1024; return { name:f.name, size: kb>1024 ? (kb/1024).toFixed(1)+' MB' : Math.max(1,Math.round(kb))+' KB', id:guessDoc(f.name) }; });
+      if(ok.length) deciAttach(ok); else toast('Use PDF, JPG or PNG files under 10 MB.');
+    }
+    return;
+  }
+  const z = e.target.closest('[data-drop]'); if(!z) return;
   e.preventDefault();
   if(ev==='dragover') z.classList.add('drag');
   else if(ev==='dragleave') z.classList.remove('drag');
@@ -1353,6 +2182,9 @@ document.addEventListener('keydown', e => { if(e.key==='Escape'){ if(UI.modal){ 
 
 if(S.screen==='dash' && (!S.user || !S.session)) S.screen='home';
 render();
+addEventListener('resize', syncBarH);
+if(window.ResizeObserver){ const ro = new ResizeObserver(syncBarH); const dn = $('#demo'); if(dn) ro.observe(dn); }
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(syncBarH);
 })();
 </script>
 
